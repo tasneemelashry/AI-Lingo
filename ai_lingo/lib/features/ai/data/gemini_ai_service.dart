@@ -1,0 +1,163 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:ai_lingo/features/ai/data/ai_failure.dart';
+import 'package:ai_lingo/features/ai/data/ai_prompts.dart';
+import 'package:ai_lingo/features/ai/data/ai_service.dart';
+import 'package:ai_lingo/features/ai/models/dialogue.dart';
+import 'package:ai_lingo/features/ai/models/level_estimate.dart';
+import 'package:ai_lingo/features/ai/models/reply_feedback.dart';
+import 'package:ai_lingo/features/ai/models/scenario.dart';
+import 'package:firebase_ai/firebase_ai.dart';
+
+class GeminiAiService implements AiService {
+  final FirebaseAI firebaseAI = FirebaseAI.googleAI();
+  final String modelName = 'gemini-3.5-flash-lite';
+
+  @override
+  Future<List<Scenario>> generateScenarios(ScenarioRequest request) async {
+    // The shape of the JSON we want Gemini to send back.
+    final schema = Schema.object(
+      properties: {
+        'scenarios': Schema.array(
+          items: Schema.object(
+            properties: {
+              'id': Schema.string(),
+              'title': Schema.string(),
+              'category': Schema.enumString(
+                enumValues: ['daily_life', 'travel', 'work', 'study'],
+              ),
+              'description': Schema.string(),
+              'steps': Schema.array(items: Schema.string()),
+              'estimatedMinutes': Schema.integer(),
+              'newWordsCount': Schema.integer(),
+            },
+          ),
+        ),
+      },
+    );
+
+    try {
+      final json = await askGemini(AiPrompts.scenarios(request), schema);
+      final scenarios = (json['scenarios'] as List)
+          .map((item) => Scenario.fromJSON(item, request.level))
+          .toList();
+
+      if (scenarios.isEmpty) throw AiException('No scenarios came back.');
+      return scenarios;
+    } catch (e) {
+      throw AiException(errorMessage(e));
+    }
+  }
+
+  @override
+  Future<Dialogue> generateDialogue(DialogueRequest request) async {
+    final schema = Schema.object(
+      properties: {
+        'turns': Schema.array(
+          items: Schema.object(
+            properties: {
+              'speaker': Schema.enumString(enumValues: ['ai', 'user']),
+              'text': Schema.string(),
+            },
+          ),
+        ),
+        'newExpressions': Schema.array(
+          items: Schema.object(
+            properties: {
+              'word': Schema.string(),
+              'partOfSpeech': Schema.string(),
+              'definition': Schema.string(),
+              'example': Schema.string(),
+            },
+          ),
+        ),
+        'suggestedReply': Schema.string(),
+      },
+    );
+
+    try {
+      final json = await askGemini(AiPrompts.dialogue(request), schema);
+      return Dialogue.fromJSON(json, request.maxNewWords);
+    } catch (e) {
+      throw AiException(errorMessage(e));
+    }
+  }
+
+  @override
+  Future<LevelEstimate> estimateLevel(List<AssessmentAnswer> answers) async {
+    final schema = Schema.object(
+      properties: {
+        'level': Schema.enumString(enumValues: ['A1', 'A2', 'B1', 'B2', 'C1']),
+        'summary': Schema.string(),
+      },
+    );
+
+    try {
+      final json = await askGemini(AiPrompts.level(answers), schema);
+      return LevelEstimate.fromJSON(json);
+    } catch (e) {
+      throw AiException(errorMessage(e));
+    }
+  }
+
+  @override
+  Future<ReplyFeedback> reviewReply(ReplyRequest request) async {
+    final schema = Schema.object(
+      properties: {
+        'praise': Schema.string(),
+        'correctedText': Schema.string(),
+        'tip': Schema.string(),
+      },
+      optionalProperties: ['correctedText', 'tip'],
+    );
+
+    try {
+      final json = await askGemini(AiPrompts.reply(request), schema);
+      return ReplyFeedback.fromJSON(json);
+    } catch (e) {
+      throw AiException(errorMessage(e));
+    }
+  }
+
+  // Sends the prompt to Gemini and returns the JSON it answers with.
+  Future<Map<String, dynamic>> askGemini(String prompt, Schema schema) async {
+    final model = firebaseAI.generativeModel(
+      model: modelName,
+      systemInstruction: Content.system(AiPrompts.tutorRole),
+      generationConfig: GenerationConfig(
+        maxOutputTokens: 1200,
+        responseMimeType: 'application/json',
+        responseSchema: schema,
+      ),
+    );
+
+    final response = await model
+        .generateContent([Content.text(prompt)])
+        .timeout(Duration(seconds: 30));
+
+    return jsonDecode(response.text ?? '');
+  }
+
+  String errorMessage(Object e) {
+    if (e is AiException) return e.message;
+
+    if (e is TimeoutException) {
+      return 'This is taking too long. Please try again.';
+    }
+    if (e is SocketException) {
+      return 'No connection. Your saved words and lessons still work.';
+    }
+    if (e is FirebaseAIException) {
+      final text = e.message.toLowerCase();
+      if (text.contains('429') || text.contains('quota')) {
+        return 'Too many requests for now. Please try again soon.';
+      }
+      if (text.contains('503') || text.contains('overloaded')) {
+        return 'The AI is very busy right now. Please try again in a minute.';
+      }
+      return 'The AI service is not available right now. Try again later.';
+    }
+    return 'We could not prepare this chat. Please try again.';
+  }
+}

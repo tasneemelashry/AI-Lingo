@@ -1,0 +1,36 @@
+import 'package:ai_lingo/core/routing/app_router.dart';
+import 'package:ai_lingo/core/routing/routes.dart';
+import 'package:ai_lingo/core/theme/app_theme.dart';
+import 'package:ai_lingo/features/ai/data/ai_service.dart';
+import 'package:ai_lingo/features/ai/data/gemini_ai_service.dart';
+import 'package:ai_lingo/features/auth/cubit/auth_cubit.dart';
+import 'package:ai_lingo/features/auth/data/auth_repository.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return RepositoryProvider<AiService>(
+      create: (_) => GeminiAiService(),
+      child: BlocProvider(
+        create: (_) => AuthCubit(AuthRepository()),
+        child: ScreenUtilInit(
+          designSize: const Size(390, 844),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) => MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'AI-Lingo',
+            theme: AppTheme.light,
+            initialRoute: Routes.splash,
+            onGenerateRoute: AppRouter.onGenerateRoute,
+          ),
+        ),
+      ),
+    );
+  }
+}
