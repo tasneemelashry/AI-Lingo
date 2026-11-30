@@ -1,4 +1,4 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
+import 'package:ai_lingo/corْءe/constants/app_colors.dart';
 import 'package:ai_lingo/core/constants/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_buttons.dart';
 import 'package:ai_lingo/core/widgets/app_text_button.dart';
