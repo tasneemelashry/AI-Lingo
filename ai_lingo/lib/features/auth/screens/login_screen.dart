@@ -48,10 +48,9 @@ class _LoginScreenState extends State<LoginScreen> {
       listener: (context, state) {
         if (state is Authenticated) {
           if (state.user.emailVerified) {
-            Navigator.of(context).pushNamedAndRemoveUntil(
-              Routes.home,
-              (route) => false,
-            );
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(Routes.home, (route) => false);
           } else {
             Navigator.of(context).pushNamedAndRemoveUntil(
               Routes.checkEmail,
@@ -120,7 +119,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     enabled: !isLoading,
                   ),
                   InkWell(
-                    onTap: () => Navigator.of(context).pushNamed(Routes.forgotPassword),
+                    onTap: () =>
+                        Navigator.of(context).pushNamed(Routes.forgotPassword),
                     child: Text(
                       'Forgot password?',
                       style: AppTextStyles.formFieldLabel14.copyWith(
@@ -138,8 +138,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     buttonIcon: AppAssets.arrowRightIcon,
                   ),
                   InkWell(
-                    onTap: () => Navigator.of(context)
-                        .pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
                     child: Text(
                       'New here? Create an account',
                       style: AppTextStyles.labelStrong15.copyWith(

@@ -1,7 +1,5 @@
-
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
-
 import 'package:flutter/material.dart';
 
 /// جملة مثال، والكلمة المطلوبة جواها بتتلوّن وعليها highlight.
@@ -18,12 +16,18 @@ class ExampleSentence extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = AppTextStyles(textColor: AppColors.textPrimary).bodySmall13;
+    final base = AppTextStyles.bodySmall13.copyWith(
+      color: AppColors.textPrimary,
+    );
+
     final start = sentence.toLowerCase().indexOf(highlight.toLowerCase());
 
-    if (start == -1) return Text(sentence, style: base);
+    if (start == -1 || highlight.isEmpty) {
+      return Text(sentence, style: base);
+    }
 
     final end = start + highlight.length;
+
     return Text.rich(
       TextSpan(
         style: base,

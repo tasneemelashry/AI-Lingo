@@ -33,8 +33,7 @@ class AuthRepository {
     await credential.user!.reload();
     try {
       await credential.user!.sendEmailVerification();
-    } on FirebaseAuthException {
-    }
+    } on FirebaseAuthException {}
     return toUser(auth.currentUser)!;
   });
 

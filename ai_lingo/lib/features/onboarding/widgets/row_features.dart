@@ -40,7 +40,9 @@ class RowFeatures extends StatelessWidget {
             Text(featureTitle, style: AppTextStyles.labelStrong15),
             Text(
               featureScript,
-              style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodySmall13.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ],
         ),

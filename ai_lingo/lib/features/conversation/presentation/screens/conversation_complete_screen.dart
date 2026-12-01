@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_buttons.dart';
 import 'package:ai_lingo/core/widgets/app_text_button.dart';
 import 'package:ai_lingo/core/widgets/circle_icon_button.dart';
@@ -10,13 +10,12 @@ import 'package:ai_lingo/features/conversation/widgets/stat_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class ConversationCompleteScreen extends StatelessWidget {
   const ConversationCompleteScreen({
     super.key,
-    //required this.onClose,
-   // required this.onSeeFeedback,
-    //required this.onBackHome,
+    // required this.onClose,
+    // required this.onSeeFeedback,
+    // required this.onBackHome,
     this.turns = 6,
     this.knownWords = 3,
     this.newWords = 2,
@@ -26,9 +25,10 @@ class ConversationCompleteScreen extends StatelessWidget {
     this.nextSubtitle = 'Builds on the words you just used.',
   });
 
-  //final VoidCallback onClose;
-  //final VoidCallback onSeeFeedback;
-  //final VoidCallback onBackHome;
+  // final VoidCallback onClose;
+  // final VoidCallback onSeeFeedback;
+  // final VoidCallback onBackHome;
+
   final int turns;
   final int knownWords;
   final int newWords;
@@ -39,8 +39,6 @@ class ConversationCompleteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = AppTextStyles();
-
     return Scaffold(
       backgroundColor: AppColors.neutralWhite,
       body: SafeArea(
@@ -52,13 +50,13 @@ class ConversationCompleteScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: CircleIconButton(
-                     icon: Icons.close_rounded,
-                      tooltip: 'Close',
-                      alignment: Alignment.centerRight,
-                     onTap: (){
-
-                     },
-                )
+                  icon: Icons.close_rounded,
+                  tooltip: 'Close',
+                  alignment: Alignment.centerRight,
+                  onTap: () {
+                    // Add close behavior when navigation is connected.
+                  },
+                ),
               ),
               SizedBox(height: 10.h),
               const ChatHero(),
@@ -66,7 +64,7 @@ class ConversationCompleteScreen extends StatelessWidget {
               Text(
                 'CHAT COMPLETE',
                 textAlign: TextAlign.center,
-                style: text.tagOverline11.copyWith(
+                style: AppTextStyles.tagOverline11.copyWith(
                   color: AppColors.brandPrimary,
                   letterSpacing: 0.8,
                 ),
@@ -75,49 +73,51 @@ class ConversationCompleteScreen extends StatelessWidget {
               Text(
                 'You kept the chat going!',
                 textAlign: TextAlign.center,
-                style: text.headingHeroTitle26,
+                style: AppTextStyles.headingHeroTitle26,
               ),
               SizedBox(height: 8.h),
               Text(
-                'You ordered at a café in English, all by yourself.\nThat’s real progress.',
+                'You ordered at a café in English, all by yourself.\n'
+                'That’s real progress.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles(textColor: AppColors.textSecondary)
-                    .bodySmall13,
+                style: AppTextStyles.bodySmall13.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               SizedBox(height: 16.h),
               IntrinsicHeight(
-  child: Row(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(
-        child: StatCard(
-          value: '$turns',
-          label: 'turns',
-          bg: AppColors.surfaceBrandTint,
-          fg: AppColors.textStatLabel,
-        ),
-      ),
-      SizedBox(width: 8.w),
-      Expanded(
-        child: StatCard(
-          value: '$knownWords',
-          label: 'known words used',
-          bg: AppColors.vocabKnownBg,
-          fg: AppColors.vocabKnownText,
-        ),
-      ),
-      SizedBox(width: 8.w),
-      Expanded(
-        child: StatCard(
-          value: '$newWords',
-          label: 'new words',
-          bg: AppColors.vocabNewBg,
-          fg: AppColors.vocabNewText,
-        ),
-      ),
-    ],
-  ),
-),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: StatCard(
+                        value: '$turns',
+                        label: 'turns',
+                        bg: AppColors.surfaceBrandTint,
+                        fg: AppColors.textStatLabel,
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    Expanded(
+                      child: StatCard(
+                        value: '$knownWords',
+                        label: 'known words used',
+                        bg: AppColors.vocabKnownBg,
+                        fg: AppColors.vocabKnownText,
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    Expanded(
+                      child: StatCard(
+                        value: '$newWords',
+                        label: 'new words',
+                        bg: AppColors.vocabNewBg,
+                        fg: AppColors.vocabNewText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               SizedBox(height: 13.h),
               InfoCard(
                 eyebrow: 'NEW BADGE',
@@ -135,8 +135,11 @@ class ConversationCompleteScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: AppColors.badgeGold, width: 2),
                   ),
-                  child: Icon(Icons.star_rounded,
-                      size: 20.sp, color: AppColors.badgeGold),
+                  child: Icon(
+                    Icons.star_rounded,
+                    size: 20.sp,
+                    color: AppColors.badgeGold,
+                  ),
                 ),
               ),
               SizedBox(height: 10.h),
@@ -155,8 +158,11 @@ class ConversationCompleteScreen extends StatelessWidget {
                     color: AppColors.badgeGold,
                     borderRadius: BorderRadius.circular(10.r),
                   ),
-                  child: Icon(Icons.auto_awesome_rounded,
-                      size: 18.sp, color: AppColors.textPrimary),
+                  child: Icon(
+                    Icons.auto_awesome_rounded,
+                    size: 18.sp,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
               SizedBox(height: 16.h),
@@ -164,15 +170,15 @@ class ConversationCompleteScreen extends StatelessWidget {
                 label: 'See my feedback',
                 trailingIcon: Icons.arrow_forward_rounded,
                 onPressed: () {
-                  
-                }
-                //onSeeFeedback,
+                  // Connect feedback navigation here.
+                },
               ),
               SizedBox(height: 4.h),
-              AppTextButton(label: 'Back to home', onPressed: () {
-                  
-                }
-              // onBackHome
+              AppTextButton(
+                label: 'Back to home',
+                onPressed: () {
+                  // Connect home navigation here.
+                },
               ),
             ],
           ),

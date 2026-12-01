@@ -1,4 +1,4 @@
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -19,26 +19,25 @@ class StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles(textColor: fg);
     return Container(
-  alignment: Alignment.center,
-  padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 6.w),
-  decoration: BoxDecoration(
-    color: bg,
-    borderRadius: BorderRadius.circular(16.r),
-  ),
-  child: Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(value, style: style.statNumberLg26),
-      SizedBox(height: 2.h),
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        style: style.captionRegular12,
+      alignment: Alignment.center,
+      padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 6.w),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(16.r),
       ),
-    ],
-  ),
-);
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(value, style: AppTextStyles.statNumberLg26.copyWith(color: fg)),
+          SizedBox(height: 2.h),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.captionRegular12.copyWith(color: fg),
+          ),
+        ],
+      ),
+    );
   }
 }

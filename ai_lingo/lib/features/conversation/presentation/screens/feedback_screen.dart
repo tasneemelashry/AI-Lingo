@@ -1,5 +1,5 @@
-import 'package:ai_lingo/corْءe/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_buttons.dart';
 import 'package:ai_lingo/core/widgets/app_text_button.dart';
 import 'package:ai_lingo/core/widgets/circle_icon_button.dart';
@@ -13,14 +13,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class FeedbackScreen extends StatelessWidget {
   const FeedbackScreen({
     super.key,
-   /* required this.onBack,
+    /*
+    required this.onBack,
     required this.onPracticeAgain,
-    required this.onBackHome,*/
+    required this.onBackHome,
+    */
   });
 
-  /*final VoidCallback onBack;
+  /*
+  final VoidCallback onBack;
   final VoidCallback onPracticeAgain;
-  final VoidCallback onBackHome;*/
+  final VoidCallback onBackHome;
+  */
 
   @override
   Widget build(BuildContext context) {
@@ -32,52 +36,59 @@ class FeedbackScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ---------- الهيدر ----------
+              // ---------- Header ----------
               Row(
                 children: [
                   CircleIconButton(
                     icon: Icons.arrow_back_ios_new_rounded,
                     iconSize: 14,
                     tooltip: 'Back',
-                    onTap: (){},
+                    onTap: () {
+                      // Connect back navigation here.
+                    },
                   ),
                   SizedBox(width: 10.w),
-                  Text(' Your feedback',
-                      style: AppTextStyles().headingSectionTitle17),
+                  Text(
+                    'Your feedback',
+                    style: AppTextStyles.headingSectionTitle17,
+                  ),
                 ],
               ),
               SizedBox(height: 14.h),
 
-              // ---------- كارت 1 ----------
+              // ---------- Card 1 ----------
               const ClarityCard(
                 score: 5,
                 total: 9,
-                title: ' Clear and polite.\n Great job!',
-                description: ' Your café chat was easy to\n follow.',
+                title: 'Clear and polite.\nGreat job!',
+                description: 'Your café chat was easy to\nfollow.',
               ),
               SizedBox(height: 12.h),
 
-              // ---------- كارت 2 ----------
-              const WentWellCard(items: [
-                'You answered every question with a full sentence.',
-                'You reused “recommend” and “available” correctly.',
-                'You said “please” and “thank you” naturally.',
-              ]),
+              // ---------- Card 2 ----------
+              const WentWellCard(
+                items: [
+                  'You answered every question with a full sentence.',
+                  'You reused “recommend” and “available” correctly.',
+                  'You said “please” and “thank you” naturally.',
+                ],
+              ),
               SizedBox(height: 12.h),
 
-              // ---------- كارت 3 ----------
+              // ---------- Card 3 ----------
               TryCard(
                 seenTimes: 3,
                 youWrote: 'I want a coffee.',
                 soundsBetter: 'I’d like a coffee, please.',
                 explanation:
-                    '“I’d like” is softer than “I want” when you order. People use it every day.',
+                    '“I’d like” is softer than “I want” when you order. '
+                    'People use it every day.',
                 saveLabel: 'Save “I’d like...”',
                 onSave: () {},
               ),
               SizedBox(height: 12.h),
 
-              // ---------- كارت 4 ----------
+              // ---------- Card 4 ----------
               NewWordsCard(
                 words: const [
                   NewWord(
@@ -96,10 +107,17 @@ class FeedbackScreen extends StatelessWidget {
               SizedBox(height: 16.h),
               AppPrimaryButton(
                 label: 'Practice again',
-                onPressed:  (){},
+                onPressed: () {
+                  // Connect practice navigation here.
+                },
               ),
               SizedBox(height: 4.h),
-              AppTextButton(label: 'Back to home', onPressed:  (){}),
+              AppTextButton(
+                label: 'Back to home',
+                onPressed: () {
+                  // Connect home navigation here.
+                },
+              ),
             ],
           ),
         ),

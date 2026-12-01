@@ -1,7 +1,5 @@
 import 'package:ai_lingo/core/constants/app_assets.dart';
-import 'package:ai_lingo/core/constants/app_colors.dart';
-
-
+import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -15,11 +13,8 @@ class ChatHero extends StatelessWidget {
       child: Container(
         height: 250.h,
         width: double.infinity,
-        color: AppColors.surfaceBrandTint, // يظهر لحد ما الصورة تتحمل
-        child: Image.asset(
-          AppAssets.Conversation_complete,
-          fit: BoxFit.cover,
-        ),
+        color: AppColors.surfaceBrandTint,
+        child: Image.asset(AppAssets.conversationComplete, fit: BoxFit.cover),
       ),
     );
   }

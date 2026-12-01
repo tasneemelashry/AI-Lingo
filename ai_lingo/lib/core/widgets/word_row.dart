@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,12 +25,13 @@ class WordRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(word, style: AppTextStyles().labelStrong15),
+              Text(word, style: AppTextStyles.labelStrong15),
               SizedBox(height: 2.h),
               Text(
                 meaning,
-                style: AppTextStyles(textColor: AppColors.textSecondary)
-                    .captionRegular12,
+                style: AppTextStyles.captionRegular12.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
             ],
           ),

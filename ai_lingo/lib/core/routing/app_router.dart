@@ -27,9 +27,7 @@ class AppRouter {
 
   Route<dynamic> generateRoute(RouteSettings settings) {
     final target = redirect(settings.name);
-    final resolved = target == null
-        ? settings
-        : RouteSettings(name: target);
+    final resolved = target == null ? settings : RouteSettings(name: target);
     return MaterialPageRoute<void>(
       settings: resolved,
       builder: (context) => buildScreen(resolved),

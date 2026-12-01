@@ -1,8 +1,8 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// نص بنقطة في أوله (النقطة جزء من نفس الـ Text).
+/// Text with a colored bullet at the beginning.
 class BulletText extends StatelessWidget {
   const BulletText(this.text, {super.key});
 
@@ -10,7 +10,8 @@ class BulletText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles().bodySmall13;
+    final style = AppTextStyles.bodySmall13;
+
     return Text.rich(
       TextSpan(
         children: [

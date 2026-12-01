@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_buttons.dart';
 import 'package:ai_lingo/core/widgets/app_outlined_button.dart';
 import 'package:ai_lingo/core/widgets/circle_icon_button.dart';
@@ -11,9 +11,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ReviewWordsScreen extends StatelessWidget {
   const ReviewWordsScreen({
     super.key,
-    /*required this.onClose,
+    /*
+    required this.onClose,
     required this.onPracticeMore,
-    required this.onKnowIt,*/
+    required this.onKnowIt,
+    */
     this.current = 3,
     this.total = 8,
     this.word = 'reservation',
@@ -22,9 +24,12 @@ class ReviewWordsScreen extends StatelessWidget {
     this.status = 'Learning',
   });
 
-  /*final VoidCallback onClose;
+  /*
+  final VoidCallback onClose;
   final VoidCallback onPracticeMore;
-  final VoidCallback onKnowIt;*/
+  final VoidCallback onKnowIt;
+  */
+
   final int current;
   final int total;
   final String word;
@@ -34,8 +39,6 @@ class ReviewWordsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = AppTextStyles();
-
     return Scaffold(
       backgroundColor: AppColors.surfaceBackground,
       body: SafeArea(
@@ -44,13 +47,15 @@ class ReviewWordsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ---------- الهيدر ----------
+              // ---------- Header ----------
               Row(
                 children: [
                   CircleIconButton(
                     icon: Icons.close_rounded,
                     tooltip: 'Close',
-                    onTap: (){},
+                    onTap: () {
+                      // Connect close action here.
+                    },
                   ),
                   SizedBox(width: 14.w),
                   Expanded(
@@ -60,7 +65,7 @@ class ReviewWordsScreen extends StatelessWidget {
               ),
               SizedBox(height: 20.h),
 
-              // ---------- العنوان + الكارت (بيعمل scroll لو الشاشة صغيرة) ----------
+              // ---------- Title + Word Card ----------
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -68,7 +73,7 @@ class ReviewWordsScreen extends StatelessWidget {
                     children: [
                       Text(
                         'REVIEW',
-                        style: text.tagOverline11.copyWith(
+                        style: AppTextStyles.tagOverline11.copyWith(
                           color: AppColors.brandPrimary,
                           letterSpacing: 0.8,
                         ),
@@ -76,7 +81,7 @@ class ReviewWordsScreen extends StatelessWidget {
                       SizedBox(height: 6.h),
                       Text(
                         'Do you remember this word?',
-                        style: text.headingScreenTitle26,
+                        style: AppTextStyles.headingScreenTitle26,
                       ),
                       SizedBox(height: 16.h),
                       ReviewWordCard(
@@ -91,7 +96,7 @@ class ReviewWordsScreen extends StatelessWidget {
               ),
               SizedBox(height: 12.h),
 
-              // ---------- الأزرار ----------
+              // ---------- Buttons ----------
               Row(
                 children: [
                   Expanded(
@@ -101,14 +106,18 @@ class ReviewWordsScreen extends StatelessWidget {
                       bg: AppColors.neutralWhite,
                       borderColor: AppColors.borderStrong,
                       textColor: AppColors.textPrimary,
-                      onPressed: (){},
+                      onPressed: () {
+                        // Connect practice action here.
+                      },
                     ),
                   ),
                   SizedBox(width: 10.w),
                   Expanded(
                     child: AppPrimaryButton(
                       label: 'I know it',
-                      onPressed: (){},
+                      onPressed: () {
+                        // Connect know-it action here.
+                      },
                     ),
                   ),
                 ],

@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:ai_lingo/core/widgets/app_tag.dart';
 import 'package:ai_lingo/core/widgets/word_row.dart';
@@ -17,15 +17,12 @@ class NewWord {
   final String meaning;
   final bool saved;
 
-  NewWord copyWith({bool? saved}) => NewWord(
-        word: word,
-        meaning: meaning,
-        saved: saved ?? this.saved,
-      );
+  NewWord copyWith({bool? saved}) =>
+      NewWord(word: word, meaning: meaning, saved: saved ?? this.saved);
 }
 
-/// كارت 4: New words from this chat.
-/// الضغط على Save يحوّلها لـ Saved، والضغط على Saved يرجّعها Save.
+/// كارت الكلمات الجديدة من المحادثة.
+/// الضغط على Save يحوّلها إلى Saved، والضغط على Saved يرجّعها Save.
 class NewWordsCard extends StatefulWidget {
   const NewWordsCard({super.key, required this.words, this.onChanged});
 
@@ -50,6 +47,7 @@ class _NewWordsCardState extends State<NewWordsCard> {
   @override
   void didUpdateWidget(covariant NewWordsCard oldWidget) {
     super.didUpdateWidget(oldWidget);
+
     if (oldWidget.words != widget.words) {
       _words = List.of(widget.words);
     }
@@ -59,6 +57,7 @@ class _NewWordsCardState extends State<NewWordsCard> {
     setState(() {
       _words[index] = _words[index].copyWith(saved: !_words[index].saved);
     });
+
     widget.onChanged?.call(_words[index]);
   }
 
@@ -68,8 +67,7 @@ class _NewWordsCardState extends State<NewWordsCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('New words from this chat',
-              style: AppTextStyles().labelStrong13),
+          Text('New words from this chat', style: AppTextStyles.labelStrong13),
           SizedBox(height: 12.h),
           for (int i = 0; i < _words.length; i++) ...[
             if (i > 0) Divider(height: 20.h, color: AppColors.borderDefault),
@@ -136,7 +134,9 @@ class _SaveButton extends StatelessWidget {
         ),
         child: Text(
           'Save',
-          style: AppTextStyles(textColor: AppColors.neutralWhite).labelBold14,
+          style: AppTextStyles.labelBold14.copyWith(
+            color: AppColors.neutralWhite,
+          ),
         ),
       ),
     );

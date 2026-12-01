@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,7 +20,9 @@ class ScoreRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles(textColor: AppColors.neutralWhite);
+    final style = AppTextStyles.labelStrong15.copyWith(
+      color: AppColors.neutralWhite,
+    );
     return SizedBox(
       width: size.r,
       height: size.r,
@@ -30,9 +32,7 @@ class ScoreRing extends StatelessWidget {
         curve: Curves.easeOutCubic,
         builder: (_, value, __) => CustomPaint(
           painter: _RingPainter(progress: value, stroke: 6.r),
-          child: Center(
-            child: Text('$score/$total', style: style.labelStrong15),
-          ),
+          child: Center(child: Text('$score/$total', style: style)),
         ),
       ),
     );

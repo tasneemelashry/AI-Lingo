@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -29,7 +29,9 @@ class StepProgressBar extends StatelessWidget {
                 value: value,
                 minHeight: 6.h,
                 backgroundColor: AppColors.surfaceBrandTint,
-                valueColor: const AlwaysStoppedAnimation(AppColors.brandPrimary),
+                valueColor: const AlwaysStoppedAnimation(
+                  AppColors.brandPrimary,
+                ),
               ),
             ),
           ),
@@ -37,8 +39,9 @@ class StepProgressBar extends StatelessWidget {
         SizedBox(width: 10.w),
         Text(
           '$current/$total',
-          style: AppTextStyles(textColor: AppColors.textSecondary)
-              .captionRegular12,
+          style: AppTextStyles.captionRegular12.copyWith(
+            color: AppColors.textSecondary,
+          ),
         ),
       ],
     );

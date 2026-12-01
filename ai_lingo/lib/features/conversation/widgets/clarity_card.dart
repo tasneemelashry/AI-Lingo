@@ -1,11 +1,10 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/score_ring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-/// الكارت البنفسجي الأول: الحلقة + CLARITY + العنوان + الوصف.
+/// الكارت البنفسجي: الحلقة + CLARITY + العنوان + الوصف.
 class ClarityCard extends StatelessWidget {
   const ClarityCard({
     super.key,
@@ -41,22 +40,24 @@ class ClarityCard extends StatelessWidget {
                 children: [
                   Text(
                     'CLARITY',
-                    style: AppTextStyles().tagOverline11.copyWith(
-                          color: AppColors.textOnPrimaryMuted,
-                          letterSpacing: 0.8,
-                        ),
+                    style: AppTextStyles.tagOverline11.copyWith(
+                      color: AppColors.textOnPrimaryMuted,
+                      letterSpacing: 0.8,
+                    ),
                   ),
                   SizedBox(height: 4.h),
                   Text(
                     title,
-                    style: AppTextStyles(textColor: AppColors.neutralWhite)
-                        .headingSectionTitle17,
+                    style: AppTextStyles.headingSectionTitle17.copyWith(
+                      color: AppColors.neutralWhite,
+                    ),
                   ),
                   SizedBox(height: 4.h),
                   Text(
                     description,
-                    style: AppTextStyles(textColor: AppColors.textOnPrimaryMuted)
-                        .captionRegular12,
+                    style: AppTextStyles.captionRegular12.copyWith(
+                      color: AppColors.textOnPrimaryMuted,
+                    ),
                   ),
                 ],
               ),

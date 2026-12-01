@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:ai_lingo/core/widgets/app_tag.dart';
 import 'package:flutter/material.dart';
@@ -35,14 +35,15 @@ class ReviewWordCard extends StatelessWidget {
             fg: AppColors.brandPrimaryDark,
           ),
           SizedBox(height: 14.h),
-          Text(word, style: AppTextStyles().reviewWord36),
+          Text(word, style: AppTextStyles.reviewWord36),
           SizedBox(height: 14.h),
           const Divider(height: 1, color: AppColors.borderDefault),
           SizedBox(height: 14.h),
           Text(
             meaning,
-            style: AppTextStyles(textColor: AppColors.textSecondary)
-                .bodyDefault15,
+            style: AppTextStyles.bodyDefault15.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
           SizedBox(height: 14.h),
           Container(

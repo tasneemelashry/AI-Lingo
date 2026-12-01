@@ -2,7 +2,10 @@ class AppAssets {
   static const String splashLogo = 'assets/images/splash_logo.png';
   static const String appLogo = 'assets/images/app_logo.png';
   static const String welcomeImage = 'assets/images/chat_preview.svg';
-  static const String Conversation_complete = 'assets/images/Conversation_complete.png';
+  static const String Conversation_complete =
+      'assets/images/Conversation_complete.png';
+  static const String conversationComplete =
+      'assets/images/Conversation_complete.png';
   //Icons
 
   static const String arrowBackIcon = 'assets/icons/arrow_back.png';

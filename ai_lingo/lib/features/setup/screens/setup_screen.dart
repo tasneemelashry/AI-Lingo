@@ -29,8 +29,9 @@ class SetupScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               CustomButton(
-                onPressed: () => Navigator.of(context)
-                    .pushNamedAndRemoveUntil(Routes.home, (route) => false),
+                onPressed: () => Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil(Routes.home, (route) => false),
                 buttonText: 'Continue',
               ),
             ],

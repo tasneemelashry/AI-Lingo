@@ -1,4 +1,4 @@
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -43,21 +43,24 @@ class InfoCard extends StatelessWidget {
               children: [
                 Text(
                   eyebrow,
-                  style: AppTextStyles().tagOverline11.copyWith(
-                        color: eyebrowColor,
-                        letterSpacing: 0.6,
-                      ),
+                  style: AppTextStyles.tagOverline11.copyWith(
+                    color: eyebrowColor,
+                    letterSpacing: 0.6,
+                  ),
                 ),
                 SizedBox(height: 2.h),
                 Text(
                   title,
-                  style: AppTextStyles(textColor: titleColor).labelStrong15,
+                  style: AppTextStyles.labelStrong15.copyWith(
+                    color: titleColor,
+                  ),
                 ),
                 SizedBox(height: 2.h),
                 Text(
                   subtitle,
-                  style:
-                      AppTextStyles(textColor: subtitleColor).captionRegular12,
+                  style: AppTextStyles.captionRegular12.copyWith(
+                    color: subtitleColor,
+                  ),
                 ),
               ],
             ),

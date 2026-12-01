@@ -1,10 +1,8 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// صندوق فيه label صغير + جملة. بيتستخدم مرتين:
-/// YOU WROTE (مشطوب) و SOUNDS BETTER.
+/// صندوق مقارنة بين الجملة الأصلية والصياغة الأفضل.
 class ComparisonBox extends StatelessWidget {
   const ComparisonBox({
     super.key,
@@ -37,17 +35,20 @@ class ComparisonBox extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles().tagOverline11.copyWith(
-                  color: labelColor,
-                  letterSpacing: 0.6,
-                ),
+            style: AppTextStyles.tagOverline11.copyWith(
+              color: labelColor,
+              letterSpacing: 0.6,
+            ),
           ),
           SizedBox(height: 4.h),
           Text(
             text,
-            style: AppTextStyles(textColor: textColor).labelBold14.copyWith(
-                  decoration: strikeThrough ? TextDecoration.lineThrough : null,
-                ),
+            style: AppTextStyles.labelBold14.copyWith(
+              color: textColor,
+              decoration: strikeThrough
+                  ? TextDecoration.lineThrough
+                  : TextDecoration.none,
+            ),
           ),
         ],
       ),

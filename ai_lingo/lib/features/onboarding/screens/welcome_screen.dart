@@ -44,7 +44,9 @@ class WelcomeScreen extends StatelessWidget {
             SvgPicture.asset(AppAssets.welcomeImage),
             Text(
               'LEARN THROUGH REAL CONVERSATIONS',
-              style: AppTextStyles.labelStrong12.copyWith(color: AppColors.brandPrimaryDark),
+              style: AppTextStyles.labelStrong12.copyWith(
+                color: AppColors.brandPrimaryDark,
+              ),
             ),
             Text(
               'Practice real conversations. Build real confidence.',
@@ -71,14 +73,17 @@ class WelcomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
             CustomButton(
-              onPressed: () => Navigator.of(context)
-                  .pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
+              onPressed: () => Navigator.of(
+                context,
+              ).pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
               buttonText: 'Get started',
               buttonIcon: AppAssets.arrowRightIcon,
             ),
             Text(
               'Short, focused sessions. Progress at your pace.',
-              style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodySmall13.copyWith(
+                color: AppColors.textSecondary,
+              ),
               textAlign: .center,
             ),
           ],

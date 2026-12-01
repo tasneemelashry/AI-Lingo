@@ -1,5 +1,5 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
-import 'package:ai_lingo/core/constants/app_text_styles.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:ai_lingo/core/widgets/app_outlined_button.dart';
 import 'package:ai_lingo/core/widgets/app_tag.dart';
@@ -65,8 +65,9 @@ class TryCard extends StatelessWidget {
           SizedBox(height: 12.h),
           Text(
             explanation,
-            style: AppTextStyles(textColor: AppColors.textSecondary)
-                .captionRegular12,
+            style: AppTextStyles.captionRegular12.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
           SizedBox(height: 12.h),
           AppOutlinedButton(

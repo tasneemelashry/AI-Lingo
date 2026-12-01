@@ -132,8 +132,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         activeColor: AppColors.brandPrimary,
                         onChanged: isLoading
                             ? null
-                            : (value) =>
-                                  setState(() => acceptedTerms = value ?? false),
+                            : (value) => setState(
+                                () => acceptedTerms = value ?? false,
+                              ),
                       ),
                       Expanded(
                         child: Text(
@@ -154,8 +155,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     buttonIcon: AppAssets.arrowRightIcon,
                   ),
                   InkWell(
-                    onTap: () => Navigator.of(context)
-                        .pushNamedAndRemoveUntil(Routes.login, (route) => false),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).pushNamedAndRemoveUntil(Routes.login, (route) => false),
                     child: Text(
                       'Already have an account? Sign in',
                       style: AppTextStyles.labelStrong15.copyWith(

@@ -1,4 +1,4 @@
-import 'package:ai_lingo/core/constants/app_colors.dart';
+import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:ai_lingo/core/widgets/bullet_text.dart';
 import 'package:ai_lingo/core/widgets/card_header.dart';

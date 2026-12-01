@@ -66,7 +66,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 if (navigator.canPop()) {
                   navigator.pop();
                 } else {
-                  navigator.pushNamedAndRemoveUntil(Routes.login, (route) => false);
+                  navigator.pushNamedAndRemoveUntil(
+                    Routes.login,
+                    (route) => false,
+                  );
                 }
               },
               icon: const Icon(Icons.arrow_back_ios_new),
@@ -130,8 +133,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     buttonIcon: AppAssets.arrowRightIcon,
                   ),
                   InkWell(
-                    onTap: () => Navigator.of(context)
-                        .pushNamedAndRemoveUntil(Routes.login, (route) => false),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).pushNamedAndRemoveUntil(Routes.login, (route) => false),
                     child: Text(
                       'Back to sign in',
                       style: AppTextStyles.labelStrong15.copyWith(
