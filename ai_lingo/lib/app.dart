@@ -5,6 +5,7 @@ import 'package:ai_lingo/features/ai/data/ai_service.dart';
 import 'package:ai_lingo/features/ai/data/gemini_ai_service.dart';
 import 'package:ai_lingo/features/auth/cubit/auth_cubit.dart';
 import 'package:ai_lingo/features/auth/data/auth_repository.dart';
+import 'package:ai_lingo/features/practice/cubit/scenarios_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,8 +17,13 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return RepositoryProvider<AiService>(
       create: (_) => GeminiAiService(),
-      child: BlocProvider(
-        create: (_) => AuthCubit(AuthRepository()),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => AuthCubit(AuthRepository())),
+          BlocProvider(
+            create: (context) => ScenariosCubit(context.read<AiService>()),
+          ),
+        ],
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           minTextAdapt: true,

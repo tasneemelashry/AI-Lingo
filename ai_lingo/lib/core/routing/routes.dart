@@ -7,4 +7,8 @@ abstract final class Routes {
   static const String checkEmail = '/check-email';
   static const String setup = '/setup';
   static const String home = '/home';
+  static const String planReady = '/plan-ready';
+  static const String practice = '/practice';
+  static const String scenarioIntro = '/scenario-intro';
+  static const String conversation = '/conversation';
 }

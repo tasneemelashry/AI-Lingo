@@ -4,10 +4,12 @@ import 'dart:io';
 import 'package:ai_lingo/features/ai/data/ai_failure.dart';
 import 'package:ai_lingo/features/ai/data/ai_prompts.dart';
 import 'package:ai_lingo/features/ai/data/ai_service.dart';
+import 'package:ai_lingo/features/ai/models/chat_turn.dart';
 import 'package:ai_lingo/features/ai/models/dialogue.dart';
 import 'package:ai_lingo/features/ai/models/level_estimate.dart';
 import 'package:ai_lingo/features/ai/models/reply_feedback.dart';
 import 'package:ai_lingo/features/ai/models/scenario.dart';
+import 'package:ai_lingo/features/ai/models/scenario_icon.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 
 class GeminiAiService implements AiService {
@@ -24,9 +26,8 @@ class GeminiAiService implements AiService {
             properties: {
               'id': Schema.string(),
               'title': Schema.string(),
-              'category': Schema.enumString(
-                enumValues: ['daily_life', 'travel', 'work', 'study'],
-              ),
+              'category': Schema.string(),
+              'icon': Schema.enumString(enumValues: ScenarioIcon.keys),
               'description': Schema.string(),
               'steps': Schema.array(items: Schema.string()),
               'estimatedMinutes': Schema.integer(),
@@ -79,6 +80,45 @@ class GeminiAiService implements AiService {
     try {
       final json = await askGemini(AiPrompts.dialogue(request), schema);
       return Dialogue.fromJSON(json, request.maxNewWords);
+    } catch (e) {
+      throw AiException(errorMessage(e));
+    }
+  }
+
+  @override
+  Future<ChatTurn> continueChat(ChatRequest request) async {
+    final schema = Schema.object(
+      properties: {
+        'praise': Schema.string(),
+        'correctedText': Schema.string(),
+        'tip': Schema.string(),
+        'message': Schema.string(),
+        'newExpressions': Schema.array(
+          items: Schema.object(
+            properties: {
+              'word': Schema.string(),
+              'partOfSpeech': Schema.string(),
+              'definition': Schema.string(),
+              'example': Schema.string(),
+            },
+          ),
+        ),
+        'suggestedReply': Schema.string(),
+      },
+      optionalProperties: [
+        'praise',
+        'correctedText',
+        'tip',
+        'newExpressions',
+        'suggestedReply',
+      ],
+    );
+
+    try {
+      final json = await askGemini(AiPrompts.chat(request), schema);
+      final turn = ChatTurn.fromJSON(json, request);
+      if (turn.message.isEmpty) throw AiException('The AI sent an empty reply.');
+      return turn;
     } catch (e) {
       throw AiException(errorMessage(e));
     }
