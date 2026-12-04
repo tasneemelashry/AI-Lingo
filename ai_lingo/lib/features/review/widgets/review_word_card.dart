@@ -2,10 +2,10 @@ import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:ai_lingo/core/widgets/app_tag.dart';
+import 'package:ai_lingo/core/widgets/example_sentence.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'example_sentence.dart';
 
 /// كارت الكلمة: تاج الحالة + الكلمة + فاصل + المعنى + مثال.
 class ReviewWordCard extends StatelessWidget {
