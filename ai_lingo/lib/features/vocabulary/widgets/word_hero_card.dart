@@ -1,4 +1,3 @@
-
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/app_tag.dart';
@@ -26,57 +25,61 @@ class WordHeroCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(22.r),
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(18.r),
-        color: AppColors.vocabNewBg,
+        color: AppColors.vocabNewBg, // من غير padding هنا
         child: Stack(
           children: [
-            // دايرة الديكور
+            // دايرة الديكور (بتلزق في الركن اليمين فوق زي الفيجما)
             Positioned(
-              top: -50.h,
+              top: -30.h,
               right: -40.w,
               child: Container(
-                width: 120.r,
-                height: 120.r,
+                width: 150.r,
+                height: 150.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.vocabNewAccent.withValues(alpha: 0.3),
                 ),
               ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    AppTag(
-                      label: tagLabel,
-                      bg: AppColors.neutralWhite,
-                      fg: AppColors.vocabNewText,
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      partOfSpeech,
-                      style: AppTextStyles.captionRegular12.copyWith(
-                        color: AppColors.vocabNewText,
+
+            // المحتوى وعليه البادنج
+            Padding(
+              padding: EdgeInsets.all(18.r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      AppTag(
+                        label: tagLabel,
+                        bg: AppColors.neutralWhite,
+                        fg: AppColors.vocabNewText,
                       ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        partOfSpeech,
+                        style: AppTextStyles.captionRegular12.copyWith(
+                          color: AppColors.vocabNewText,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    word,
+                    style: AppTextStyles.wordDetailTerm40.copyWith(
+                      color: AppColors.vocabNewTextStrong,
                     ),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                Text(
-                  word,
-                  style: AppTextStyles.wordDetailTerm40.copyWith(
-                    color: AppColors.vocabNewTextStrong,
                   ),
-                ),
-                SizedBox(height: 6.h),
-                Text(
-                  meaning,
-                  style: AppTextStyles.bodyHint14.copyWith(
-                    color: AppColors.vocabNewTextStrong,
+                  SizedBox(height: 6.h),
+                  Text(
+                    meaning,
+                    style: AppTextStyles.bodyHint14.copyWith(
+                      color: AppColors.vocabNewTextStrong,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
