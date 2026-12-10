@@ -5,7 +5,6 @@ import 'package:ai_lingo/core/widgets/card_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// كارت 2: What went well.
 class WentWellCard extends StatelessWidget {
   const WentWellCard({super.key, required this.items});
 

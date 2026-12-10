@@ -3,8 +3,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// كارت ملون: أيقونة + عنوان + وصف + سهم اختياري.
-/// بيتستخدم لكارت المراجعة، كارت الأوفلاين، وبانر "Ready without internet".
 class ActionBanner extends StatelessWidget {
   const ActionBanner({
     super.key,
@@ -22,7 +20,6 @@ class ActionBanner extends StatelessWidget {
 
   final String title;
   final String subtitle;
-  /// مسار أيقونة من AppAssets (png)
   final String iconAsset;
   final Color bg;
   final Color titleColor;

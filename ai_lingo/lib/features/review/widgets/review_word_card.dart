@@ -6,9 +6,12 @@ import 'package:ai_lingo/core/widgets/example_sentence.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-/// كارت الكلمة: تاج الحالة + الكلمة + فاصل + المعنى + مثال.
 class ReviewWordCard extends StatelessWidget {
+  final String word;
+  final String meaning;
+  final String example;
+  final String status;
+
   const ReviewWordCard({
     super.key,
     required this.word,
@@ -16,11 +19,6 @@ class ReviewWordCard extends StatelessWidget {
     required this.example,
     this.status = 'Learning',
   });
-
-  final String word;
-  final String meaning;
-  final String example;
-  final String status;
 
   @override
   Widget build(BuildContext context) {

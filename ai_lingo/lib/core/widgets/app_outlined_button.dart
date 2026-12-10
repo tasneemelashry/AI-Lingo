@@ -3,9 +3,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// زرار بحدود. الألوان قابلة للتغيير:
-/// - Save "I'd like..."  → الافتراضي (حدود وكلام بنفسجي)
-/// - Practice more       → bg أبيض + borderColor فاتح + textColor غامق
 class AppOutlinedButton extends StatelessWidget {
   const AppOutlinedButton({
     super.key,

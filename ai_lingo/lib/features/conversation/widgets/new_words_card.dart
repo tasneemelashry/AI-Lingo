@@ -21,14 +21,11 @@ class NewWord {
       NewWord(word: word, meaning: meaning, saved: saved ?? this.saved);
 }
 
-/// كارت الكلمات الجديدة من المحادثة.
-/// الضغط على Save يحوّلها إلى Saved، والضغط على Saved يرجّعها Save.
 class NewWordsCard extends StatefulWidget {
   const NewWordsCard({super.key, required this.words, this.onChanged});
 
   final List<NewWord> words;
 
-  /// بيتنادى كل ما حالة كلمة تتغير.
   final void Function(NewWord word)? onChanged;
 
   @override

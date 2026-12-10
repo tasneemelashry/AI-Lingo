@@ -3,7 +3,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// صف chips للفلترة (All / New / Learning / Known).
 class FilterChips extends StatelessWidget {
   const FilterChips({
     super.key,

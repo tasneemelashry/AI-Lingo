@@ -9,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'comparison_box.dart';
 
-/// كارت 3: One thing to try.
 class TryCard extends StatelessWidget {
   const TryCard({
     super.key,

@@ -1,6 +1,7 @@
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
@@ -10,16 +11,14 @@ class CustomButton extends StatelessWidget {
     this.buttonIcon,
     this.buttonColor = AppColors.brandPrimary,
     this.textStyle,
-    this.buttonWidth = double.infinity,
     this.isLoading = false,
   });
 
-  final VoidCallback? onPressed;
+  final void Function()? onPressed;
   final Color buttonColor;
   final String buttonText;
   final TextStyle? textStyle;
   final String? buttonIcon;
-  final double buttonWidth;
   final bool isLoading;
 
   @override
@@ -32,19 +31,19 @@ class CustomButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(15),
         ),
-        fixedSize: Size(buttonWidth, 56),
+        minimumSize: Size(double.infinity, 56.h),
       ),
       child: isLoading
-          ? const SizedBox(
-              width: 24,
-              height: 24,
+          ? SizedBox(
+              width: 24.w,
+              height: 24.h,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
                 color: AppColors.neutralWhite,
               ),
             )
           : Row(
-              spacing: 10,
+              spacing: 10.w,
               mainAxisSize: .min,
               children: [
                 Text(
@@ -58,7 +57,7 @@ class CustomButton extends StatelessWidget {
                 if (buttonIcon != null)
                   Image.asset(
                     buttonIcon!,
-                    width: 25,
+                    width: 25.w,
                     color: AppColors.neutralWhite,
                   ),
               ],

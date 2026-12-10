@@ -2,7 +2,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// كارت عام (أيقونة + eyebrow + عنوان + وصف) للـ Badge و Up next.
 class InfoCard extends StatelessWidget {
   const InfoCard({
     super.key,

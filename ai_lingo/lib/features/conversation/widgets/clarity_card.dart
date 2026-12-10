@@ -4,7 +4,6 @@ import 'package:ai_lingo/core/widgets/score_ring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// الكارت البنفسجي: الحلقة + CLARITY + العنوان + الوصف.
 class ClarityCard extends StatelessWidget {
   const ClarityCard({
     super.key,
@@ -22,7 +21,7 @@ class ClarityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 160.h,
+      constraints: BoxConstraints(minHeight: 160.h),
       width: double.infinity,
       padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(

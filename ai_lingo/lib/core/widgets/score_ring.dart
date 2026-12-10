@@ -5,7 +5,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// حلقة تقدّم دائرية بيتكتب في نصها "score/total" (مثلاً 4/5).
 class ScoreRing extends StatelessWidget {
   const ScoreRing({
     super.key,
@@ -30,7 +29,7 @@ class ScoreRing extends StatelessWidget {
         tween: Tween(begin: 0, end: score / total),
         duration: const Duration(milliseconds: 900),
         curve: Curves.easeOutCubic,
-        builder: (_, value, __) => CustomPaint(
+        builder: (_, value, _) => CustomPaint(
           painter: _RingPainter(progress: value, stroke: 6.r),
           child: Center(child: Text('$score/$total', style: style)),
         ),

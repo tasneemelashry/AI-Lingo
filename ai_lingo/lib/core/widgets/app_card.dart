@@ -2,7 +2,6 @@ import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// الكارت الأبيض اللي فوق خلفية الصفحة البنفسجي الفاتح.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,

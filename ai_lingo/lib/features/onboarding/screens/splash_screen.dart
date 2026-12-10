@@ -1,7 +1,9 @@
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
 import 'dart:async';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
+import 'package:ai_lingo/features/auth/screens/check_email_screen.dart';
 import 'package:ai_lingo/features/onboarding/widgets/circle_container.dart';
 import 'package:flutter/material.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
@@ -31,13 +33,26 @@ class _SplashScreenState extends State<SplashScreen> {
     super.dispose();
   }
 
-  void goNext() {
+  Future<void> goNext() async {
     if (!mounted) return;
-    final signedIn = context.read<AuthCubit>().currentUser != null;
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      signedIn ? Routes.home : Routes.welcome,
-      (route) => false,
-    );
+    final user = context.read<AuthCubit>().currentUser;
+    final navigator = Navigator.of(context);
+    if (user == null) {
+      navigator.pushNamedAndRemoveUntil(Routes.welcome, (route) => false);
+    } else if (!user.emailVerified) {
+      navigator.pushNamedAndRemoveUntil(
+        Routes.checkEmail,
+        (route) => false,
+        arguments: CheckEmailArgs(
+          email: user.email ?? '',
+          type: CheckEmailType.verification,
+          next: Routes.setup,
+        ),
+      );
+    } else {
+      final route = await context.read<LearningCubit>().resolveRoute();
+      navigator.pushNamedAndRemoveUntil(route, (route) => false);
+    }
   }
 
   @override

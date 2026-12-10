@@ -3,7 +3,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Card header: icon, title, and optional trailing widget.
 class CardHeader extends StatelessWidget {
   const CardHeader({
     super.key,
@@ -34,7 +33,7 @@ class CardHeader extends StatelessWidget {
           SizedBox(width: 10.w),
         ],
         Expanded(child: Text(title, style: AppTextStyles.labelStrong13)),
-        if (trailing != null) trailing!,
+        ?trailing,
       ],
     );
   }

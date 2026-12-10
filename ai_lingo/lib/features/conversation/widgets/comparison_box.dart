@@ -2,7 +2,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// صندوق مقارنة بين الجملة الأصلية والصياغة الأفضل.
 class ComparisonBox extends StatelessWidget {
   const ComparisonBox({
     super.key,

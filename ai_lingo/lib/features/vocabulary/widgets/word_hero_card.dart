@@ -4,7 +4,6 @@ import 'package:ai_lingo/core/widgets/app_tag.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// كارت الكلمة البرتقالي فوق: تاج + نوع الكلمة + الكلمة + المعنى.
 class WordHeroCard extends StatelessWidget {
   const WordHeroCard({
     super.key,
@@ -25,10 +24,9 @@ class WordHeroCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(22.r),
       child: Container(
         width: double.infinity,
-        color: AppColors.vocabNewBg, // من غير padding هنا
+        color: AppColors.vocabNewBg,
         child: Stack(
           children: [
-            // دايرة الديكور (بتلزق في الركن اليمين فوق زي الفيجما)
             Positioned(
               top: -30.h,
               right: -40.w,
@@ -42,7 +40,6 @@ class WordHeroCard extends StatelessWidget {
               ),
             ),
 
-            // المحتوى وعليه البادنج
             Padding(
               padding: EdgeInsets.all(18.r),
               child: Column(

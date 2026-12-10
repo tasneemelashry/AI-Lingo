@@ -1,23 +1,27 @@
-enum AuthFailure {
-  invalidCredentials('Email or password is incorrect.'),
-  emailInUse('This email already has an account. Try signing in.'),
-  weakPassword('Use at least 8 characters with letters and numbers.'),
-  invalidEmail('Enter a valid email.'),
-  userDisabled('This account has been disabled.'),
-  tooManyRequests('Too many attempts. Try again in a few minutes.'),
-  network("You're offline. Connect to continue."),
-  unknown('Something went wrong. Please try again.');
-
-  const AuthFailure(this.message);
-
+class AuthException implements Exception {
   final String message;
+  AuthException(this.message);
 }
 
-class AuthException implements Exception {
-  const AuthException(this.failure);
-
-  final AuthFailure failure;
-
-  @override
-  String toString() => 'AuthException($failure)';
+String authErrorMessage(String code) {
+  switch (code) {
+    case 'invalid-credential':
+    case 'wrong-password':
+    case 'user-not-found':
+      return 'Email or password is incorrect.';
+    case 'email-already-in-use':
+      return 'This email already has an account. Try signing in.';
+    case 'weak-password':
+      return 'Use at least 8 characters with letters and numbers.';
+    case 'invalid-email':
+      return 'Enter a valid email.';
+    case 'user-disabled':
+      return 'This account has been disabled.';
+    case 'too-many-requests':
+      return 'Too many attempts. Try again in a few minutes.';
+    case 'network-request-failed':
+      return "You're offline. Connect to continue.";
+    default:
+      return 'Something went wrong. Please try again.';
+  }
 }

@@ -4,7 +4,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// عنوان + وصف + سويتش (Available offline).
 class SwitchRow extends StatelessWidget {
   const SwitchRow({
     super.key,
@@ -41,7 +40,7 @@ class SwitchRow extends StatelessWidget {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: AppColors.neutralWhite,
+          activeThumbColor: AppColors.neutralWhite,
           activeTrackColor: AppColors.vocabKnownAccent,
         ),
       ],

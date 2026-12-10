@@ -10,9 +10,6 @@ class CustomTextField extends StatefulWidget {
     this.controller,
     this.validator,
     this.keyboardType,
-    this.textInputAction,
-    this.autofillHints,
-    this.onFieldSubmitted,
     this.prefixIcon,
     this.hintText,
     this.isPassword = false,
@@ -22,9 +19,6 @@ class CustomTextField extends StatefulWidget {
   final TextEditingController? controller;
   final FormFieldValidator<String>? validator;
   final TextInputType? keyboardType;
-  final TextInputAction? textInputAction;
-  final Iterable<String>? autofillHints;
-  final ValueChanged<String>? onFieldSubmitted;
   final String? prefixIcon;
   final String? hintText;
   final bool isPassword;
@@ -56,9 +50,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
       controller: widget.controller,
       validator: widget.validator,
       keyboardType: widget.keyboardType,
-      textInputAction: widget.textInputAction,
-      autofillHints: widget.autofillHints,
-      onFieldSubmitted: widget.onFieldSubmitted,
       enabled: widget.enabled,
       obscureText: widget.isPassword && obscure,
       style: AppTextStyles.inputValue16,
@@ -80,7 +71,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
         suffixIcon: widget.isPassword
             ? IconButton(
                 tooltip: obscure ? 'Show password' : 'Hide password',
-                padding: EdgeInsets.all(10.w),
                 onPressed: () => setState(() => obscure = !obscure),
                 icon: icon(obscure ? AppAssets.eyeIcon : AppAssets.eyeOffIcon),
               )

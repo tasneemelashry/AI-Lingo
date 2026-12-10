@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
@@ -16,13 +17,13 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: Padding(
-          padding: EdgeInsets.only(left: 12.w),
+          padding: EdgeInsets.only(left: AppSpacing.screenH),
           child: Image.asset(AppAssets.appLogo, width: 15.w, height: 15.h),
         ),
         title: Text('AI-Lingo', style: AppTextStyles.headingPageTitle22),
         actions: [
           Padding(
-            padding: EdgeInsets.only(right: 12.r),
+            padding: EdgeInsets.only(right: AppSpacing.screenH),
             child: TextButton(
               onPressed: () => Navigator.of(context).pushNamed(Routes.login),
               child: Text(
@@ -35,18 +36,17 @@ class WelcomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Padding(
-        padding: EdgeInsets.all(12.r),
-        child: Column(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 12.h),
+          child: Column(
           spacing: 10.h,
           crossAxisAlignment: .stretch,
           children: [
             SvgPicture.asset(AppAssets.welcomeImage),
             Text(
               'LEARN THROUGH REAL CONVERSATIONS',
-              style: AppTextStyles.labelStrong12.copyWith(
-                color: AppColors.brandPrimaryDark,
-              ),
+              style: AppTextStyles.labelStrong12.copyWith(color: AppColors.brandPrimaryDark),
             ),
             Text(
               'Practice real conversations. Build real confidence.',
@@ -73,20 +73,18 @@ class WelcomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
             CustomButton(
-              onPressed: () => Navigator.of(
-                context,
-              ).pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
+              onPressed: () => Navigator.of(context)
+                  .pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
               buttonText: 'Get started',
               buttonIcon: AppAssets.arrowRightIcon,
             ),
             Text(
               'Short, focused sessions. Progress at your pace.',
-              style: AppTextStyles.bodySmall13.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
               textAlign: .center,
             ),
           ],
+        ),
         ),
       ),
     );

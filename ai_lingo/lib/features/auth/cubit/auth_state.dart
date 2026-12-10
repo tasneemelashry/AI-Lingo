@@ -1,32 +1,22 @@
-import 'package:ai_lingo/features/auth/data/auth_failure.dart';
 import 'package:ai_lingo/features/auth/models/auth_user.dart';
 
-abstract class AuthState {
-  const AuthState();
-}
+abstract class AuthState {}
 
-class Unauthenticated extends AuthState {
-  const Unauthenticated();
-}
+class Unauthenticated extends AuthState {}
+
+class AuthLoading extends AuthState {}
 
 class Authenticated extends AuthState {
-  const Authenticated(this.user);
-
   final AuthUser user;
-}
-
-class AuthLoading extends AuthState {
-  const AuthLoading();
+  Authenticated(this.user);
 }
 
 class AuthError extends AuthState {
-  const AuthError(this.failure);
-
-  final AuthFailure failure;
+  final String message;
+  AuthError(this.message);
 }
 
 class ResetLinkSent extends AuthState {
-  const ResetLinkSent(this.email);
-
   final String email;
+  ResetLinkSent(this.email);
 }

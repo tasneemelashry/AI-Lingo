@@ -1,85 +1,89 @@
 import 'package:ai_lingo/features/auth/data/auth_failure.dart';
 import 'package:ai_lingo/features/auth/models/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 class AuthRepository {
-  AuthRepository([FirebaseAuth? auth]) : auth = auth ?? FirebaseAuth.instance;
+  final FirebaseAuth auth = FirebaseAuth.instance;
 
-  final FirebaseAuth auth;
-
-  AuthUser? toUser(User? user) => user == null
-      ? null
-      : AuthUser(
-          uid: user.uid,
-          email: user.email,
-          name: user.displayName,
-          emailVerified: user.emailVerified,
-        );
-
-  Stream<AuthUser?> get authStateChanges => auth.authStateChanges().map(toUser);
-
-  AuthUser? get currentUser => toUser(auth.currentUser);
+  AuthUser? get currentUser => toAuthUser(auth.currentUser);
 
   Future<AuthUser> signUp({
     required String name,
     required String email,
     required String password,
-  }) => guard(() async {
-    final credential = await auth.createUserWithEmailAndPassword(
-      email: email.trim(),
-      password: password,
-    );
-    await credential.user!.updateDisplayName(name.trim());
-    await credential.user!.reload();
+  }) async {
     try {
-      await credential.user!.sendEmailVerification();
-    } on FirebaseAuthException {}
-    return toUser(auth.currentUser)!;
-  });
-
-  Future<AuthUser> signIn({required String email, required String password}) =>
-      guard(() async {
-        final credential = await auth.signInWithEmailAndPassword(
-          email: email.trim(),
-          password: password,
-        );
-        return toUser(credential.user)!;
-      });
-
-  Future<void> sendEmailVerification() => guard(() async {
-    final user = auth.currentUser;
-    if (user == null) throw const AuthException(AuthFailure.unknown);
-    await user.sendEmailVerification();
-  });
-
-  Future<AuthUser?> reloadUser() => guard(() async {
-    await auth.currentUser?.reload();
-    return toUser(auth.currentUser);
-  });
-
-  Future<void> sendPasswordReset(String email) =>
-      guard(() => auth.sendPasswordResetEmail(email: email.trim()));
-
-  Future<void> signOut() => auth.signOut();
-
-  Future<T> guard<T>(Future<T> Function() run) async {
-    try {
-      return await run();
+      final credential = await auth.createUserWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+      final user = credential.user!;
+      await user.updateDisplayName(name.trim());
+      await user.reload();
+      try {
+        await user.sendEmailVerification();
+      } on FirebaseAuthException catch (e) {
+        debugPrint('Verification email not sent: ${e.code}');
+      }
+      return toAuthUser(auth.currentUser)!;
     } on FirebaseAuthException catch (e) {
-      throw AuthException(failureFor(e.code));
+      throw AuthException(authErrorMessage(e.code));
     }
   }
 
-  AuthFailure failureFor(String code) => switch (code) {
-    'invalid-credential' ||
-    'wrong-password' ||
-    'user-not-found' => AuthFailure.invalidCredentials,
-    'email-already-in-use' => AuthFailure.emailInUse,
-    'weak-password' => AuthFailure.weakPassword,
-    'invalid-email' => AuthFailure.invalidEmail,
-    'user-disabled' => AuthFailure.userDisabled,
-    'too-many-requests' => AuthFailure.tooManyRequests,
-    'network-request-failed' => AuthFailure.network,
-    _ => AuthFailure.unknown,
-  };
+  Future<AuthUser> signIn({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final credential = await auth.signInWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+      return toAuthUser(credential.user)!;
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(authErrorMessage(e.code));
+    }
+  }
+
+  Future<void> sendEmailVerification() async {
+    try {
+      await auth.currentUser?.sendEmailVerification();
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(authErrorMessage(e.code));
+    }
+  }
+
+  Future<AuthUser?> reloadUser() async {
+    try {
+      await auth.currentUser?.reload();
+      return toAuthUser(auth.currentUser);
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(authErrorMessage(e.code));
+    }
+  }
+
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await auth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') return;
+      throw AuthException(authErrorMessage(e.code));
+    }
+  }
+
+  Future<void> signOut() async {
+    await auth.signOut();
+  }
+
+  AuthUser? toAuthUser(User? user) {
+    if (user == null) return null;
+    return AuthUser(
+      uid: user.uid,
+      email: user.email,
+      name: user.displayName,
+      emailVerified: user.emailVerified,
+    );
+  }
 }

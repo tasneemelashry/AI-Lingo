@@ -39,9 +39,24 @@ dependencies:
   # Firebase Auth
   firebase_core: ^4.0.0
   firebase_auth: ^6.0.0
+  firebase_ai: ^4.0.0
+  firebase_app_check: ^0.4.9
+  flutter_tts: ^4.2.5
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
+  flutter_secure_storage: ^11.2.0
+  cloud_firestore: ^6.10.2
 
 dev_dependencies:
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.p
+  adaptive_icon_background: "#EEEAFF"
+  adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
 
 flutter:
   # The following line ensures that the Material Icons font is
