@@ -11,11 +11,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await FirebaseAppCheck.instance.activate(
-    providerAndroid: kDebugMode
-        ? const AndroidDebugProvider()
-        : const AndroidReCaptchaProvider('6LcKGkMuAAAAAA63p8uzlO7-oNOXZZ-yWCO0Z8d6'),
-  );
+  const useAppCheck = bool.fromEnvironment('APP_CHECK', defaultValue: false);
+  if (useAppCheck) {
+    await FirebaseAppCheck.instance.activate(
+      providerAndroid: kDebugMode
+          ? const AndroidDebugProvider()
+          : const AndroidReCaptchaProvider(
+              '6LcKGkMuAAAAAA63p8uzlO7-oNOXZZ-yWCO0Z8d6',
+            ),
+    );
+  }
 
   final store = await LocalStore.open();
 
