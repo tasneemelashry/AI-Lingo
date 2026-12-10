@@ -3,7 +3,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// شريط تقدّم + عداد "current/total" (مثلاً 3/8).
 class StepProgressBar extends StatelessWidget {
   const StepProgressBar({
     super.key,
@@ -25,7 +24,7 @@ class StepProgressBar extends StatelessWidget {
               tween: Tween(begin: 0, end: current / total),
               duration: const Duration(milliseconds: 400),
               curve: Curves.easeOut,
-              builder: (_, value, __) => LinearProgressIndicator(
+              builder: (_, value, _) => LinearProgressIndicator(
                 value: value,
                 minHeight: 6.h,
                 backgroundColor: AppColors.surfaceBrandTint,

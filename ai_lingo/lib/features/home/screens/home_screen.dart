@@ -1,3 +1,5 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
+import 'package:ai_lingo/core/routing/tab_navigation.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/constants/scenario_icons.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
@@ -7,6 +9,7 @@ import 'package:ai_lingo/core/widgets/custom_bottom_nav_bar.dart';
 import 'package:ai_lingo/core/widgets/icon_box.dart';
 import 'package:ai_lingo/features/auth/cubit/auth_cubit.dart';
 import 'package:ai_lingo/features/home/widgets/explore_card.dart';
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
 import 'package:ai_lingo/features/home/widgets/goal_card.dart';
 import 'package:ai_lingo/features/home/widgets/picked_scenario_card.dart';
 import 'package:ai_lingo/features/practice/cubit/scenarios_cubit.dart';
@@ -31,16 +34,8 @@ class _HomeScreenState extends State<HomeScreen> {
     context.read<ScenariosCubit>().loadIfNeeded();
   }
 
-  Future<void> signOut(BuildContext context) async {
-    final navigator = Navigator.of(context);
-    await context.read<AuthCubit>().signOut();
-    navigator.pushNamedAndRemoveUntil(Routes.welcome, (route) => false);
-  }
-
   void onNavTap(BuildContext context, int index) {
-    if (index == 1) {
-      Navigator.pushReplacementNamed(context, Routes.practice);
-    }
+    TabNavigation.go(context, index, current: 0);
   }
 
   @override
@@ -49,6 +44,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final firstLetter = name == null || name.isEmpty
         ? '?'
         : name[0].toUpperCase();
+    final learning = context.watch<LearningCubit>().state;
+    final known = learning.words.where((w) => w.isKnown).toList();
+    final dueCount = learning.reviewQueue.length;
+    final total = learning.words.length;
+    final milestone = total < 10 ? 10 : ((total ~/ 10) + 1) * 10;
+    final left = milestone - total;
 
     return Scaffold(
       backgroundColor: AppColors.surfaceBackground,
@@ -58,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(20.r),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 20.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 16.h,
@@ -82,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                   InkWell(
-                    onTap: () => signOut(context),
+                    onTap: () => onNavTap(context, 4),
                     borderRadius: BorderRadius.circular(22.r),
                     child: CircleAvatar(
                       radius: 22.r,
@@ -111,14 +112,53 @@ class _HomeScreenState extends State<HomeScreen> {
                         border: Border.all(color: AppColors.borderDefault),
                       ),
                       child: Text(
-                        'You already know 2 words from today’s café chat. You’re ahead of the game!',
+                        known.isNotEmpty
+                            ? 'You already know ${known.length} ${known.length == 1 ? 'word' : 'words'} you saved. You’re ahead of the game!'
+                            : total > 0
+                            ? 'You have $total saved ${total == 1 ? 'word' : 'words'}. A quick review will make them stick.'
+                            : 'Start a short chat and save your first words.',
                         style: AppTextStyles.bodySmall13,
                       ),
                     ),
                   ),
                 ],
               ),
-              const GoalCard(done: 6, total: 10),
+              if (learning.testDue)
+                InkWell(
+                  onTap: () => Navigator.pushNamed(context, Routes.progressTest),
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: Container(
+                    padding: EdgeInsets.all(16.r),
+                    decoration: BoxDecoration(
+                      color: AppColors.badgeGoldBg,
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(color: AppColors.badgeGold),
+                    ),
+                    child: Row(
+                      spacing: 12.w,
+                      children: [
+                        const Icon(
+                          Icons.fact_check_outlined,
+                          color: AppColors.brandPrimary,
+                        ),
+                        Expanded(
+                          child: Text(
+                            'Time for a level check. See if you’re ready to move up.',
+                            style: AppTextStyles.labelStrong13,
+                          ),
+                        ),
+                        const Icon(
+                          Icons.chevron_right,
+                          color: AppColors.brandPrimary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              GoalCard(
+                done: learning.todayMinutes,
+                total: learning.profile.dailyMinutes,
+              ),
               const PickedScenarioCard(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -162,7 +202,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
-              const WeekChart(),
+              WeekChart(
+                days: learning.last7Labels,
+                minutes: learning.last7Minutes,
+              ),
               Container(
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
@@ -178,11 +221,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Next milestone: 50 words',
+                          'Next milestone: $milestone words',
                           style: AppTextStyles.labelStrong13,
                         ),
                         Text(
-                          '42 / 50',
+                          '$total / $milestone',
                           style: AppTextStyles.labelStrong13.copyWith(
                             color: AppColors.vocabKnownText,
                           ),
@@ -192,14 +235,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(6.r),
                       child: LinearProgressIndicator(
-                        value: 42 / 50,
+                        value: total / milestone,
                         minHeight: 10.h,
                         backgroundColor: AppColors.surfaceBrandTint,
                         color: AppColors.vocabKnownAccent,
                       ),
                     ),
                     Text(
-                      'Just 8 more words. Two chats should do it.',
+                      'Just $left more ${left == 1 ? 'word' : 'words'}. Save them in your next chat.',
                       style: AppTextStyles.captionRegular12.copyWith(
                         color: AppColors.textSecondary,
                       ),
@@ -207,7 +250,49 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              Container(
+              InkWell(
+                onTap: () => Navigator.pushNamed(context, Routes.grammar),
+                borderRadius: BorderRadius.circular(20.r),
+                child: Container(
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.neutralWhite,
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(color: AppColors.borderDefault),
+                  ),
+                  child: Row(
+                    spacing: 12.w,
+                    children: [
+                      const IconBox(icon: Icons.spellcheck_rounded, size: 48),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Grammar for ${learning.profile.level}',
+                              style: AppTextStyles.labelStrong15,
+                            ),
+                            Text(
+                              'Short lessons with examples and practice.',
+                              style: AppTextStyles.captionRegular12.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppColors.brandPrimary,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () => Navigator.pushNamed(context, Routes.reviewWords),
+                borderRadius: BorderRadius.circular(20.r),
+                child: Container(
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
                   color: AppColors.neutralWhite,
@@ -223,11 +308,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '8 words ready to review',
+                            dueCount == 0
+                                ? 'No words to review yet'
+                                : '$dueCount ${dueCount == 1 ? 'word' : 'words'} ready to review',
                             style: AppTextStyles.labelStrong15,
                           ),
                           Text(
-                            'A 3-minute refresh keeps them fresh.',
+                            dueCount == 0
+                                ? 'Save words in a chat to see them here.'
+                                : 'A 3-minute refresh keeps them fresh.',
                             style: AppTextStyles.captionRegular12.copyWith(
                               color: AppColors.textSecondary,
                             ),
@@ -241,6 +330,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
+              ),
               ),
             ],
           ),

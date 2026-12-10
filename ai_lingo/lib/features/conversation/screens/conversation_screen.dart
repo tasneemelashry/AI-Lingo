@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -66,6 +67,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
       builder: (context) => const LeaveChatSheet(),
     );
     if (leave == true) {
+      if (!mounted) return;
+      context.read<ConversationCubit>().finish();
       navigator.pushNamedAndRemoveUntil(Routes.home, (route) => false);
     }
   }
@@ -97,45 +100,61 @@ class _ConversationScreenState extends State<ConversationScreen> {
   }
 
   Widget buildLoading(BuildContext context, ConversationState state) {
-    return Padding(
-      padding: EdgeInsets.all(24.r),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+    final goBack = InkWell(
+      onTap: () => Navigator.pop(context),
+      child: Padding(
+        padding: EdgeInsets.all(8.r),
+        child: Text(
+          'Go back',
+          textAlign: TextAlign.center,
+          style: AppTextStyles.labelBold14.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ),
+    );
+    if (state is ConversationError) {
+      return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16.h,
         children: [
-          if (state is ConversationError)
-            ErrorView(
+          Expanded(
+            child: ErrorView(
               message: state.message,
               onRetry: () => context.read<ConversationCubit>().start(
                 context.read<ConversationCubit>().scenario,
               ),
-            )
-          else ...[
-            const Center(
-              child: CircularProgressIndicator(color: AppColors.brandPrimary),
-            ),
-            Text(
-              'Preparing your chat...',
-              textAlign: TextAlign.center,
-              style: AppTextStyles.bodyDefault15.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-          InkWell(
-            onTap: () => Navigator.pop(context),
-            child: Padding(
-              padding: EdgeInsets.all(8.r),
-              child: Text(
-                'Go back',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.labelBold14.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
             ),
           ),
+          goBack,
+          SizedBox(height: 8.h),
+        ],
+      );
+    }
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.screenH,
+        vertical: 24.h,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 16.h,
+              children: [
+                const CircularProgressIndicator(color: AppColors.brandPrimary),
+                Text(
+                  'Preparing your chat...',
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.bodyDefault15.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          goBack,
         ],
       ),
     );
@@ -352,10 +371,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
             children: [
               if (state.isFinished)
                 CustomButton(
-                  onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                  onPressed: () => Navigator.pushReplacementNamed(
                     context,
-                    Routes.home,
-                    (route) => false,
+                    Routes.conversationComplete,
+                    arguments: context.read<ConversationCubit>().finish(),
                   ),
                   buttonText: 'Finish chat',
                 )
@@ -451,6 +470,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   ),
                 ],
               ),
+              if (!state.messages.any((m) => m.isUser))
+                Text(
+                  'Don’t know a word? Type it in Arabic and we’ll translate it.',
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.captionRegular12.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ],
             ],
           ),

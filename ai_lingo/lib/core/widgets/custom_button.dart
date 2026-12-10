@@ -11,7 +11,6 @@ class CustomButton extends StatelessWidget {
     this.buttonIcon,
     this.buttonColor = AppColors.brandPrimary,
     this.textStyle,
-    this.buttonWidth = 360,
     this.isLoading = false,
   });
 
@@ -20,7 +19,6 @@ class CustomButton extends StatelessWidget {
   final String buttonText;
   final TextStyle? textStyle;
   final String? buttonIcon;
-  final double buttonWidth;
   final bool isLoading;
 
   @override
@@ -33,7 +31,7 @@ class CustomButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(15),
         ),
-        fixedSize: Size(buttonWidth.w, 56.h),
+        minimumSize: Size(double.infinity, 56.h),
       ),
       child: isLoading
           ? SizedBox(
@@ -45,7 +43,7 @@ class CustomButton extends StatelessWidget {
               ),
             )
           : Row(
-              spacing: 10.h,
+              spacing: 10.w,
               mainAxisSize: .min,
               children: [
                 Text(

@@ -4,13 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GoalCard extends StatelessWidget {
-  const GoalCard({super.key, required this.done, required this.total});
-
   final int done;
   final int total;
 
+  const GoalCard({super.key, required this.done, required this.total});
+
   @override
   Widget build(BuildContext context) {
+    final remaining = total - done;
+    final reached = remaining <= 0;
+    final fraction = total <= 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
     return Container(
       padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(
@@ -27,14 +30,14 @@ class GoalCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CircularProgressIndicator(
-                  value: done / total,
+                  value: fraction,
                   strokeWidth: 8.w,
                   backgroundColor: AppColors.brandPrimarySoft,
                   color: AppColors.badgeGold,
                 ),
                 Center(
                   child: Text(
-                    '$done/$total',
+                    '${done > total ? total : done}/$total',
                     style: AppTextStyles.levelCode16.copyWith(
                       color: AppColors.neutralWhite,
                     ),
@@ -55,13 +58,19 @@ class GoalCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Almost there. 4 minutes to go.',
+                  reached
+                      ? 'Goal reached. Nice work!'
+                      : done == 0
+                      ? '$total minutes to reach your goal.'
+                      : 'Almost there. $remaining minutes to go.',
                   style: AppTextStyles.listTermTitle18.copyWith(
                     color: AppColors.neutralWhite,
                   ),
                 ),
                 Text(
-                  'One short chat finishes your day.',
+                  reached
+                      ? 'Come back tomorrow to keep your streak.'
+                      : 'One short chat moves you forward.',
                   style: AppTextStyles.captionRegular12.copyWith(
                     color: AppColors.textOnPrimaryMuted,
                   ),

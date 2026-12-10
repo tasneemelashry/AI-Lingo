@@ -38,6 +38,9 @@ class NewExpression {
   late String definition;
   late String example;
 
+  /// True when the learner asked for this word by typing it in Arabic.
+  bool fromUser = false;
+
   NewExpression.fromJSON(Map<String, dynamic> json) {
     word = (json['word'] ?? '').toString().trim();
     partOfSpeech = json['partOfSpeech'] ?? '';

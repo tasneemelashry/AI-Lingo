@@ -1,3 +1,5 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -43,12 +45,12 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state is Authenticated) {
           if (state.user.emailVerified) {
-            Navigator.of(
-              context,
-            ).pushNamedAndRemoveUntil(Routes.home, (route) => false);
+            final navigator = Navigator.of(context);
+            final route = await context.read<LearningCubit>().resolveRoute();
+            navigator.pushNamedAndRemoveUntil(route, (route) => false);
           } else {
             Navigator.of(context).pushNamedAndRemoveUntil(
               Routes.checkEmail,
@@ -66,9 +68,9 @@ class _LoginScreenState extends State<LoginScreen> {
       },
       builder: (context, state) {
         return Scaffold(
-          resizeToAvoidBottomInset: false,
-          body: Padding(
-            padding: EdgeInsets.only(left: 12.w, right: 12.w, top: 100.h),
+          body: SafeArea(
+            child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
             child: Form(
               key: formKey,
               child: Column(
@@ -161,6 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
             ),
+          ),
           ),
         );
       },

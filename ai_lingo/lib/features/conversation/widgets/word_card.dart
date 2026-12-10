@@ -33,27 +33,38 @@ class WordCard extends StatelessWidget {
         spacing: 10.h,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8.w,
             children: [
-              Text(expression.word, style: AppTextStyles.listTermTitle18),
-              InkWell(
-                onTap: onSpeak,
-                borderRadius: BorderRadius.circular(20.r),
-                child: Padding(
-                  padding: EdgeInsets.all(4.r),
-                  child: const Icon(
-                    Icons.volume_up_outlined,
-                    color: AppColors.brandPrimary,
-                  ),
+              // The word, speaker and part of speech wrap onto new lines when
+              // the word is long, so the NEW WORD tag always stays inside.
+              Expanded(
+                child: Wrap(
+                  spacing: 8.w,
+                  runSpacing: 2.h,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(expression.word, style: AppTextStyles.listTermTitle18),
+                    InkWell(
+                      onTap: onSpeak,
+                      borderRadius: BorderRadius.circular(20.r),
+                      child: Padding(
+                        padding: EdgeInsets.all(4.r),
+                        child: const Icon(
+                          Icons.volume_up_outlined,
+                          color: AppColors.brandPrimary,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      expression.partOfSpeech,
+                      style: AppTextStyles.bodySmall13.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              Text(
-                expression.partOfSpeech,
-                style: AppTextStyles.bodySmall13.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const Spacer(),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                 decoration: BoxDecoration(
@@ -97,12 +108,18 @@ class WordCard extends StatelessWidget {
                 onPressed: onDismiss,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.surfaceCardTint,
-                  fixedSize: Size(76.w, 44.h),
+                  fixedSize: Size(84.w, 44.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                 ),
-                child: Text('Got it', style: AppTextStyles.labelBold14),
+                child: Text(
+                  'Got it',
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTextStyles.labelBold14,
+                ),
               ),
             ],
           ),

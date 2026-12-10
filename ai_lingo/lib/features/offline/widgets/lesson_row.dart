@@ -4,7 +4,6 @@ import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// صف درس: أيقونة في مربع + اسم + وصف + widget على اليمين (تاج).
 class LessonRow extends StatelessWidget {
   const LessonRow({
     super.key,

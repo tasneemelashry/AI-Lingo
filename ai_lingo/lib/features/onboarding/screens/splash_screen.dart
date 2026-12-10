@@ -1,3 +1,4 @@
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
 import 'dart:async';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -32,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.dispose();
   }
 
-  void goNext() {
+  Future<void> goNext() async {
     if (!mounted) return;
     final user = context.read<AuthCubit>().currentUser;
     final navigator = Navigator.of(context);
@@ -45,11 +46,12 @@ class _SplashScreenState extends State<SplashScreen> {
         arguments: CheckEmailArgs(
           email: user.email ?? '',
           type: CheckEmailType.verification,
-          next: Routes.home,
+          next: Routes.setup,
         ),
       );
     } else {
-      navigator.pushNamedAndRemoveUntil(Routes.home, (route) => false);
+      final route = await context.read<LearningCubit>().resolveRoute();
+      navigator.pushNamedAndRemoveUntil(route, (route) => false);
     }
   }
 

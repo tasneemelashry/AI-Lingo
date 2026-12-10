@@ -3,7 +3,6 @@ import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// جملة مثال، والكلمة المطلوبة جواها بتتلوّن وعليها highlight.
 class ExampleSentence extends StatelessWidget {
   const ExampleSentence({
     super.key,

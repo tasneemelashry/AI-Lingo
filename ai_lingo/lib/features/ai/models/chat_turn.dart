@@ -37,6 +37,10 @@ class ChatRequest {
 class ChatTurn {
   late String message;
   late List<NewExpression> newExpressions;
+
+  /// English words for Arabic words the learner typed. They are not limited
+  /// by maxNewWords.
+  late List<NewExpression> askedExpressions;
   late String suggestedReply;
   ReplyFeedback? feedback;
 
@@ -49,6 +53,15 @@ class ChatTurn {
         .where((e) => e.word.isNotEmpty)
         .take(request.maxNewWords)
         .toList();
+
+    askedExpressions = request.isFirst
+        ? []
+        : ((json['askedExpressions'] ?? []) as List)
+              .map((e) => NewExpression.fromJSON(e))
+              .where((e) => e.word.isNotEmpty)
+              .take(3)
+              .map((e) => e..fromUser = true)
+              .toList();
 
     if (!request.isFirst && json['praise'] != null) {
       feedback = ReplyFeedback.fromJSON(json);

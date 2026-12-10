@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/constants/scenario_icons.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
@@ -5,7 +6,9 @@ import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/custom_button.dart';
 import 'package:ai_lingo/core/widgets/error_view.dart';
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
 import 'package:ai_lingo/features/practice/cubit/scenarios_cubit.dart';
+import 'package:ai_lingo/features/setup/models/level_info.dart';
 import 'package:ai_lingo/features/practice/cubit/scenarios_state.dart';
 import 'package:ai_lingo/features/setup/widgets/plan_info_row.dart';
 import 'package:flutter/material.dart';
@@ -23,15 +26,21 @@ class _PlanReadyScreenState extends State<PlanReadyScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<ScenariosCubit>().loadIfNeeded();
+    context.read<ScenariosCubit>().loadScenarios();
+  }
+
+  String joined(List<String> items, String fallback) {
+    return items.isEmpty ? fallback : items.join(', ');
   }
 
   @override
   Widget build(BuildContext context) {
+    final profile = context.read<LearningCubit>().state.profile;
+    final info = LevelInfo.of(profile.level);
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(24.r),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -80,41 +89,42 @@ class _PlanReadyScreenState extends State<PlanReadyScreen> {
                         ),
                         child: Column(
                           children: [
-                            const PlanInfoRow(
+                            PlanInfoRow(
                               label: 'Level',
-                              value: 'A2 Elementary',
+                              value: '${info.code} ${info.name}',
                             ),
                             Divider(
                               height: 24.h,
                               color: AppColors.borderDefault,
                             ),
-                            const PlanInfoRow(
+                            PlanInfoRow(
                               label: 'Topics',
-                              value: 'Travel, Daily life',
+                              value: joined(profile.interests, 'Any'),
                             ),
                             Divider(
                               height: 24.h,
                               color: AppColors.borderDefault,
                             ),
-                            const PlanInfoRow(
+                            PlanInfoRow(
                               label: 'Goals',
-                              value: 'Conversation, Vocabulary',
+                              value: joined(profile.goals, 'Any'),
                             ),
                             Divider(
                               height: 24.h,
                               color: AppColors.borderDefault,
                             ),
-                            const PlanInfoRow(
+                            PlanInfoRow(
                               label: 'Daily practice',
-                              value: '10 minutes',
+                              value: '${profile.dailyMinutes} minutes',
                             ),
                             Divider(
                               height: 24.h,
                               color: AppColors.borderDefault,
                             ),
-                            const PlanInfoRow(
+                            PlanInfoRow(
                               label: 'Chat help',
-                              value: 'Guided',
+                              value: profile.helpMode[0].toUpperCase() +
+                                  profile.helpMode.substring(1),
                             ),
                           ],
                         ),

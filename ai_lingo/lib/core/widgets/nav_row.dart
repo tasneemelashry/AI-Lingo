@@ -4,8 +4,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// صف قابل للضغط: أيقونة + عنوان + وصف + سهم.
-/// (Found in / Saved lessons)
 class NavRow extends StatelessWidget {
   const NavRow({
     super.key,
@@ -21,7 +19,6 @@ class NavRow extends StatelessWidget {
   final String subtitle;
   final VoidCallback onTap;
 
-  /// لو null بيظهر سهم. ابعت AppTag مثلاً لو عايز تاج بدله.
   final Widget? trailing;
 
   @override

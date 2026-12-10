@@ -6,6 +6,7 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:ai_lingo/core/widgets/custom_button.dart';
 import 'package:ai_lingo/core/widgets/error_view.dart';
 import 'package:ai_lingo/core/widgets/icon_box.dart';
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
 import 'package:ai_lingo/features/practice/cubit/scenarios_cubit.dart';
 import 'package:ai_lingo/features/practice/cubit/scenarios_state.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,8 @@ class PickedScenarioCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuild when a chat is finished so the suggestion moves on.
+    context.select<LearningCubit, int>((c) => c.state.sessions.length);
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -27,7 +30,9 @@ class PickedScenarioCard extends StatelessWidget {
       child: BlocBuilder<ScenariosCubit, ScenariosState>(
         builder: (context, state) {
           if (state is ScenariosLoaded) {
-            final scenario = state.scenarios.first;
+            final scenario = context.read<ScenariosCubit>().pick(
+              state.scenarios,
+            )!;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 14.h,

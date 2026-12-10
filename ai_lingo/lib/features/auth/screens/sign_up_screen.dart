@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -64,9 +65,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
       },
       builder: (context, state) {
         return Scaffold(
-          resizeToAvoidBottomInset: false,
-          body: Padding(
-            padding: EdgeInsets.only(left: 12.w, right: 12.w, top: 100.h),
+          body: SafeArea(
+            child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
             child: Form(
               key: formKey,
               child: Column(
@@ -150,6 +151,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ],
               ),
             ),
+          ),
           ),
         );
       },

@@ -2,7 +2,6 @@ import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// زرار مربع بحواف دايرية (إغلاق / رجوع / أي أيقونة).
 class CircleIconButton extends StatelessWidget {
   const CircleIconButton({
     super.key,
@@ -24,10 +23,8 @@ class CircleIconButton extends StatelessWidget {
   final double size;
   final double iconSize;
 
-  /// درجة استدارة الحواف. كل ما زادت الشكل يقرّب من الدايرة.
   final double radius;
 
-  /// مكان الزرار (Alignment.centerRight مثلاً). لو null بيفضل في مكانه الطبيعي.
   final AlignmentGeometry? alignment;
   final String? tooltip;
 

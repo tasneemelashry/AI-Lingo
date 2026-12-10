@@ -1,3 +1,5 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
+import 'package:ai_lingo/core/routing/tab_navigation.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -23,9 +25,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   String selectedFilter = 'All';
 
   void onNavTap(int index) {
-    if (index == 0) {
-      Navigator.pushReplacementNamed(context, Routes.home);
-    }
+    TabNavigation.go(context, index, current: 1);
   }
 
   @override
@@ -48,7 +48,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(20.r),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 20.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12.h,
@@ -133,13 +133,16 @@ class _PracticeScreenState extends State<PracticeScreen> {
                         ),
                       );
                     }
+                    final picked = context.read<ScenariosCubit>().pick(
+                      state.scenarios,
+                    );
                     return Column(
                       spacing: 12.h,
                       children: [
                         for (final scenario in scenarios)
                           ScenarioCard(
                             scenario: scenario,
-                            isPicked: scenario == state.scenarios.first,
+                            isPicked: scenario == picked,
                             onTap: () => openScenario(scenario),
                           ),
                       ],

@@ -1,6 +1,7 @@
 import 'package:ai_lingo/features/auth/data/auth_failure.dart';
 import 'package:ai_lingo/features/auth/models/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 class AuthRepository {
   final FirebaseAuth auth = FirebaseAuth.instance;
@@ -22,8 +23,8 @@ class AuthRepository {
       await user.reload();
       try {
         await user.sendEmailVerification();
-      } on FirebaseAuthException {
-        // The account is already created, the user can resend the email later.
+      } on FirebaseAuthException catch (e) {
+        debugPrint('Verification email not sent: ${e.code}');
       }
       return toAuthUser(auth.currentUser)!;
     } on FirebaseAuthException catch (e) {

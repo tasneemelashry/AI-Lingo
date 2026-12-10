@@ -33,7 +33,8 @@ class RowFeatures extends StatelessWidget {
             color: AppColors.brandPrimary,
           ),
         ),
-        Column(
+        Expanded(
+          child: Column(
           spacing: 5.h,
           crossAxisAlignment: .start,
           children: [
@@ -43,6 +44,7 @@ class RowFeatures extends StatelessWidget {
               style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
             ),
           ],
+        ),
         ),
       ],
     );

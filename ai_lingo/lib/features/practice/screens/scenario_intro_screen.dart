@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/constants/scenario_icons.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
@@ -18,7 +19,7 @@ class ScenarioIntroScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(24.r),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

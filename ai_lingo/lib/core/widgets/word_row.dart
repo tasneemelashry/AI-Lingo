@@ -3,8 +3,6 @@ import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// صف كلمة: الكلمة + معناها + widget على اليمين (تاج أو زرار).
-/// هيتستخدم كمان في شاشة Vocabulary.
 class WordRow extends StatelessWidget {
   const WordRow({
     super.key,
@@ -36,7 +34,7 @@ class WordRow extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) trailing!,
+        ?trailing,
       ],
     );
   }

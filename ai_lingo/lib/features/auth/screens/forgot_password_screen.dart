@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -55,15 +56,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       },
       builder: (context, state) {
         return Scaffold(
-          resizeToAvoidBottomInset: false,
           appBar: AppBar(
             leading: GestureDetector(
               onTap: () => Navigator.of(context).pop(),
               child: Icon(Icons.arrow_back_ios_new),
             ),
           ),
-          body: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 15.h),
+          body: SafeArea(
+            child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 15.h),
             child: Form(
               key: formKey,
               child: Column(
@@ -139,6 +140,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ],
               ),
             ),
+          ),
           ),
         );
       },

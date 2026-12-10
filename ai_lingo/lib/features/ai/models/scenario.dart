@@ -3,12 +3,14 @@ class ScenarioRequest {
   final List<String> interests;
   final List<String> goals;
   final int count;
+  final List<String> avoidTitles;
 
   const ScenarioRequest({
     required this.level,
     required this.interests,
     required this.goals,
     this.count = 5,
+    this.avoidTitles = const [],
   });
 }
 

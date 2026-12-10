@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/routing/routes.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
@@ -20,7 +21,7 @@ class CheckEmailArgs {
 
   final String email;
   final CheckEmailType type;
-  final String next; // the screen to open after the email is verified
+  final String next;
 }
 
 class CheckEmailScreen extends StatelessWidget {
@@ -77,15 +78,18 @@ class CheckEmailScreen extends StatelessWidget {
       builder: (context, state) {
         final isLoading = state is AuthLoading;
         return Scaffold(
-          body: Padding(
-            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+          body: SafeArea(
+            child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: AppSpacing.screenH),
             child: Column(
               spacing: 5.h,
               children: [
                 Expanded(
-                  child: Column(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
                     spacing: 14.h,
-                    mainAxisAlignment: .center,
+                    mainAxisSize: .min,
                     children: [
                       Container(
                         padding: EdgeInsets.all(20.r),
@@ -138,6 +142,8 @@ class CheckEmailScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                    ),
+                  ),
                 ),
                 if (isVerification)
                   CustomButton(
@@ -164,6 +170,7 @@ class CheckEmailScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
           ),
         );
       },

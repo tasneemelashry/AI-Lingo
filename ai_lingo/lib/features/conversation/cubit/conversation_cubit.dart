@@ -5,20 +5,21 @@ import 'package:ai_lingo/features/ai/models/dialogue.dart';
 import 'package:ai_lingo/features/ai/models/scenario.dart';
 import 'package:ai_lingo/features/conversation/cubit/conversation_state.dart';
 import 'package:ai_lingo/features/conversation/models/chat_message.dart';
+import 'package:ai_lingo/features/conversation/models/chat_summary.dart';
+import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
+import 'package:ai_lingo/features/learning/models/session_record.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ConversationCubit extends Cubit<ConversationState> {
   final AiService ai;
+  final LearningCubit learning;
 
-  final List<String> knownWords = [
-    'recommend',
-    'available',
-    'coffee',
-    'order',
-    'please',
-  ];
+  late final List<String> knownWords = buildKnownWords();
   final List<NewExpression> newExpressions = [];
   final List<NewExpression> savedWords = [];
+
+  /// Cards for words the learner asked for in Arabic, shown one after another.
+  final List<NewExpression> pendingCards = [];
   final List<ChatMessage> messages = [];
   final int totalAiTurns = 3;
 
@@ -27,7 +28,19 @@ class ConversationCubit extends Cubit<ConversationState> {
   NewExpression? wordCard;
   bool isFinished = false;
 
-  ConversationCubit(this.ai) : super(ConversationLoading());
+  DateTime startedAt = DateTime.now();
+  ChatSummary? summary;
+
+  ConversationCubit(this.ai, this.learning) : super(ConversationLoading());
+
+  List<String> buildKnownWords() {
+    // Only the learner's own mastered words. No made-up fallback words, so
+    // nothing unrelated gets pushed into the situation.
+    return learning.state.words
+        .where((w) => w.isKnown)
+        .map((w) => w.word)
+        .toList();
+  }
 
   int get aiCount => messages.where((message) => !message.isUser).length;
 
@@ -38,8 +51,8 @@ class ConversationCubit extends Cubit<ConversationState> {
   ChatRequest buildRequest() {
     return ChatRequest(
       scenarioTitle: scenario.title,
-      level: scenario.level,
-      helpMode: HelpMode.guided,
+      level: learning.state.profile.level,
+      helpMode: learning.state.profile.help,
       knownWords: knownWords,
       history: history,
       aiTurnNumber: aiCount + 1,
@@ -49,9 +62,12 @@ class ConversationCubit extends Cubit<ConversationState> {
 
   Future<void> start(Scenario scenario) async {
     this.scenario = scenario;
+    startedAt = DateTime.now();
+    summary = null;
     emit(ConversationLoading());
     messages.clear();
     newExpressions.clear();
+    pendingCards.clear();
     suggestion = '';
     wordCard = null;
     isFinished = false;
@@ -73,8 +89,17 @@ class ConversationCubit extends Cubit<ConversationState> {
       final exists = newExpressions.any((e) => e.word == expression.word);
       if (!exists) newExpressions.add(expression);
     }
+    // Words the learner asked for count as new words, unless already saved.
+    for (final asked in turn.askedExpressions) {
+      if (learning.isSaved(asked.word)) continue;
+      final key = asked.word.toLowerCase();
+      final exists = newExpressions.any((e) => e.word.toLowerCase() == key);
+      if (exists) continue;
+      newExpressions.add(asked);
+      pendingCards.add(asked);
+    }
     suggestion = turn.suggestedReply;
-    wordCard = null;
+    wordCard = pendingCards.isEmpty ? null : pendingCards.removeAt(0);
     isFinished = aiCount > totalAiTurns;
   }
 
@@ -102,6 +127,7 @@ class ConversationCubit extends Cubit<ConversationState> {
     final message = ChatMessage(isUser: true, text: text);
     messages.add(message);
     wordCard = null;
+    pendingCards.clear();
     emitActive(true);
 
     try {
@@ -133,12 +159,52 @@ class ConversationCubit extends Cubit<ConversationState> {
   }
 
   void dismissWord() {
-    wordCard = null;
+    wordCard = pendingCards.isEmpty ? null : pendingCards.removeAt(0);
     emitActive(false);
   }
 
   void saveWord() {
-    if (wordCard != null) savedWords.add(wordCard!);
+    final card = wordCard;
+    if (card != null) {
+      if (!savedWords.any((w) => w.word == card.word)) savedWords.add(card);
+      learning.saveWord(card, scenario.title);
+    }
     dismissWord();
+  }
+
+  ChatSummary? finish() {
+    final existing = summary;
+    if (existing != null) return existing;
+    final userTurns = messages.where((m) => m.isUser).length;
+    if (userTurns == 0) return null;
+    final minutes = DateTime.now().difference(startedAt).inMinutes;
+    final seen = messages
+        .where((m) => !m.isUser)
+        .map((m) => m.text.toLowerCase())
+        .join(' ');
+    final record = SessionRecord(
+      scenarioTitle: scenario.title,
+      category: scenario.categoryLabel,
+      level: learning.state.profile.level,
+      at: DateTime.now().millisecondsSinceEpoch,
+      turns: messages.length,
+      newWords: newExpressions.length,
+      knownWords: knownWords
+          .where((word) => seen.contains(word.toLowerCase()))
+          .length,
+      minutes: minutes < 1 ? 1 : minutes,
+    );
+    final created = ChatSummary(
+      record: record,
+      exchanges: [
+        for (final message in messages)
+          if (message.isUser && message.feedback != null)
+            ReplyExchange(userText: message.text, feedback: message.feedback!),
+      ],
+      expressions: List.of(newExpressions),
+    );
+    summary = created;
+    learning.recordSession(record);
+    return created;
   }
 }

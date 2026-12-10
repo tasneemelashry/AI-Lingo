@@ -3,7 +3,6 @@ import 'package:ai_lingo/core/widgets/app_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// AppCard فيه صفوف (WordRow وغيره) بينها خط فاصل.
 class WordListCard extends StatelessWidget {
   const WordListCard({super.key, required this.rows});
 

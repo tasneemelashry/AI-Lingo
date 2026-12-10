@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class WeekChart extends StatelessWidget {
-  const WeekChart({super.key});
+  final List<String> days;
+  final List<double> minutes;
 
-  static const List<String> days = ['M', 'T', 'W', 'T', 'F', 'S', 'Today'];
-  static const List<double> minutes = [10, 6, 1, 12, 1, 8, 7];
+  const WeekChart({super.key, required this.days, required this.minutes});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class WeekChart extends StatelessWidget {
             children: [
               Text('This week', style: AppTextStyles.headingSectionTitle17),
               Text(
-                '4 of 7 days',
+                '${minutes.where((m) => m > 0).length} of 7 days',
                 style: AppTextStyles.labelBold14.copyWith(
                   fontSize: 13.sp,
                   color: AppColors.brandPrimary,
@@ -47,9 +47,9 @@ class WeekChart extends StatelessWidget {
                     children: [
                       Container(
                         width: 28.w,
-                        height: minutes[i] * 6.h,
+                        height: (minutes[i] > 16 ? 16 : minutes[i]) * 6.h + 6.h,
                         decoration: BoxDecoration(
-                          color: minutes[i] <= 1
+                          color: minutes[i] <= 0
                               ? AppColors.surfaceBrandTint
                               : i == days.length - 1
                               ? AppColors.brandPrimarySoft

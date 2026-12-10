@@ -71,7 +71,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
         suffixIcon: widget.isPassword
             ? IconButton(
                 tooltip: obscure ? 'Show password' : 'Hide password',
-                // padding: EdgeInsets.all(10.w),
                 onPressed: () => setState(() => obscure = !obscure),
                 icon: icon(obscure ? AppAssets.eyeIcon : AppAssets.eyeOffIcon),
               )

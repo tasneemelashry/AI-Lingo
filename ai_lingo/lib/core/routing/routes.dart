@@ -11,4 +11,24 @@ abstract final class Routes {
   static const String practice = '/practice';
   static const String scenarioIntro = '/scenario-intro';
   static const String conversation = '/conversation';
+  static const String conversationComplete = '/conversation-complete';
+  static const String feedback = '/feedback';
+  static const String vocabulary = '/vocabulary';
+  static const String reviewWords = '/review-words';
+  static const String wordDetail = '/word-detail';
+  static const String savedOffline = '/saved-offline';
+  static const String progress = '/progress';
+  static const String profile = '/profile';
+  static const String noConnection = '/no-connection';
+  static const String levelCheck = '/level-check';
+  static const String levelResult = '/level-result';
+  static const String interests = '/interests';
+  static const String goals = '/goals';
+  static const String preferences = '/preferences';
+  static const String quiz = '/quiz';
+  static const String progressTest = '/progress-test';
+  static const String progressResult = '/progress-result';
+  static const String grammar = '/grammar';
+  static const String grammarLesson = '/grammar-lesson';
+  static const String grammarPractice = '/grammar-practice';
 }
