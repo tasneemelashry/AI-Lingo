@@ -1,4 +1,3 @@
-
 import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -93,19 +92,22 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
     switch (s) {
       case WordStatus.newWord:
         return const AppTag(
-            label: 'New',
-            bg: AppColors.vocabNewBg,
-            fg: AppColors.vocabNewText);
+          label: 'New',
+          bg: AppColors.vocabNewBg,
+          fg: AppColors.vocabNewText,
+        );
       case WordStatus.learning:
         return const AppTag(
-            label: 'Learning',
-            bg: AppColors.surfaceBrandTint,
-            fg: AppColors.brandPrimary);
+          label: 'Learning',
+          bg: AppColors.surfaceBrandTint,
+          fg: AppColors.brandPrimary,
+        );
       case WordStatus.known:
         return const AppTag(
-            label: 'Known',
-            bg: AppColors.vocabKnownBg,
-            fg: AppColors.vocabKnownText);
+          label: 'Known',
+          bg: AppColors.vocabKnownBg,
+          fg: AppColors.vocabKnownText,
+        );
     }
   }
 
@@ -115,29 +117,37 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.surfaceBackground,
-      bottomNavigationBar: CustomBottomNavBar(currentIndex: 2, onTap: widget.onNavTap),
+      bottomNavigationBar: CustomBottomNavBar(
+        currentIndex: 2,
+        onTap: widget.onNavTap,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 16.h, AppSpacing.screenH, 16.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            16.h,
+            AppSpacing.screenH,
+            16.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
                 'WORDS',
-                style: AppTextStyles.tagOverline11.copyWith(color: AppColors.brandPrimary)
+                style: AppTextStyles.tagOverline11
+                    .copyWith(color: AppColors.brandPrimary)
                     .copyWith(letterSpacing: 0.8),
               ),
               SizedBox(height: 4.h),
-              Text(
-                'Your word bank',
-                style: AppTextStyles.headingHeroTitle26,
-              ),
+              Text('Your word bank', style: AppTextStyles.headingHeroTitle26),
               SizedBox(height: 4.h),
               Text(
                 widget.totalWords == 0
                     ? 'Save words in a chat to build your bank.'
                     : '${widget.totalWords} words so far. Nice collection.',
-                style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
+                style: AppTextStyles.bodySmall13.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               SizedBox(height: 14.h),
               ActionBanner(
@@ -171,7 +181,9 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
                   child: Center(
                     child: Text(
                       'No words found',
-                      style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
+                      style: AppTextStyles.bodySmall13.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ),
                 )

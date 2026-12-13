@@ -72,10 +72,7 @@ class ProgressTestResult {
     return (list.where((a) => a.isCorrect).length * 100 / list.length).round();
   }
 
-  static ProgressTestResult evaluate(
-    String level,
-    List<QuizAnswer> answers,
-  ) {
+  static ProgressTestResult evaluate(String level, List<QuizAnswer> answers) {
     final index = QuestionRequest.levels.indexOf(level);
     final next = index >= 0 && index < QuestionRequest.levels.length - 1
         ? QuestionRequest.levels[index + 1]
@@ -84,7 +81,8 @@ class ProgressTestResult {
     final upper = <QuizAnswer>[];
     for (var i = 0; i < answers.length; i++) {
       final q = answers[i].question.level;
-      final isUpper = next != null &&
+      final isUpper =
+          next != null &&
           (q == next || (q != level && i >= (answers.length * 0.6).ceil()));
       (isUpper ? upper : current).add(answers[i]);
     }

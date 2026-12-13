@@ -43,121 +43,131 @@ class FeedbackScreen extends StatelessWidget {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 8.h, AppSpacing.screenH, 16.h),
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.screenH,
+                  8.h,
+                  AppSpacing.screenH,
+                  16.h,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-              Row(
-                children: [
-                  CircleIconButton(
-                    icon: Icons.arrow_back_ios_new_rounded,
-                    iconSize: 14,
-                    tooltip: 'Back',
-                    onTap: () => Navigator.pop(context),
-                  ),
-                  SizedBox(width: 10.w),
-                  Text(
-                    'Your feedback',
-                    style: AppTextStyles.headingSectionTitle17,
-                  ),
-                ],
-              ),
-              SizedBox(height: 14.h),
-              if (data == null)
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40.h),
-                  child: Text(
-                    'Finish a chat to see your feedback here.',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.bodyDefault15.copyWith(
-                      color: AppColors.textSecondary,
+                    Row(
+                      children: [
+                        CircleIconButton(
+                          icon: Icons.arrow_back_ios_new_rounded,
+                          iconSize: 14,
+                          tooltip: 'Back',
+                          onTap: () => Navigator.pop(context),
+                        ),
+                        SizedBox(width: 10.w),
+                        Text(
+                          'Your feedback',
+                          style: AppTextStyles.headingSectionTitle17,
+                        ),
+                      ],
                     ),
-                  ),
-                )
-              else ...[
-                ClarityCard(
-                  score: data.clearReplies,
-                  total: data.replies == 0 ? 1 : data.replies,
-                  title: clarityTitle(data.clearReplies, data.replies),
-                  description:
-                      'Your ${data.record.scenarioTitle.toLowerCase()} chat\nwas easy to follow.',
-                ),
-                SizedBox(height: 12.h),
-                if (praises.isNotEmpty) ...[
-                  WentWellCard(items: praises),
-                  SizedBox(height: 12.h),
-                ],
-                if (firstFix != null) ...[
-                  TryCard(
-                    seenTimes: corrections.length,
-                    youWrote: firstFix.userText,
-                    soundsBetter: firstFix.feedback.correctedText!,
-                    explanation: firstFix.feedback.tip ?? '',
-                    saveLabel: 'Save this phrase',
-                    onSave: () => learning.savePhrase(
-                      firstFix.feedback.correctedText!,
-                      firstFix.feedback.tip ?? 'A natural way to say it.',
-                      data.record.scenarioTitle,
-                    ),
-                  ),
-                  SizedBox(height: 12.h),
-                ],
-                if (expressions.isNotEmpty)
-                  NewWordsCard(
-                    words: [
-                      for (final expression in expressions)
-                        NewWord(
-                          word: expression.word,
-                          meaning: expression.definition,
-                          saved: learning.isSaved(expression.word),
+                    SizedBox(height: 14.h),
+                    if (data == null)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 40.h),
+                        child: Text(
+                          'Finish a chat to see your feedback here.',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.bodyDefault15.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      )
+                    else ...[
+                      ClarityCard(
+                        score: data.clearReplies,
+                        total: data.replies == 0 ? 1 : data.replies,
+                        title: clarityTitle(data.clearReplies, data.replies),
+                        description:
+                            'Your ${data.record.scenarioTitle.toLowerCase()} chat\nwas easy to follow.',
+                      ),
+                      SizedBox(height: 12.h),
+                      if (praises.isNotEmpty) ...[
+                        WentWellCard(items: praises),
+                        SizedBox(height: 12.h),
+                      ],
+                      if (firstFix != null) ...[
+                        TryCard(
+                          seenTimes: corrections.length,
+                          youWrote: firstFix.userText,
+                          soundsBetter: firstFix.feedback.correctedText!,
+                          explanation: firstFix.feedback.tip ?? '',
+                          saveLabel: 'Save this phrase',
+                          onSave: () => learning.savePhrase(
+                            firstFix.feedback.correctedText!,
+                            firstFix.feedback.tip ?? 'A natural way to say it.',
+                            data.record.scenarioTitle,
+                          ),
+                        ),
+                        SizedBox(height: 12.h),
+                      ],
+                      if (expressions.isNotEmpty)
+                        NewWordsCard(
+                          words: [
+                            for (final expression in expressions)
+                              NewWord(
+                                word: expression.word,
+                                meaning: expression.definition,
+                                saved: learning.isSaved(expression.word),
+                              ),
+                          ],
+                          onChanged: (word) {
+                            if (word.saved) {
+                              final expression = expressions.firstWhere(
+                                (e) => e.word == word.word,
+                              );
+                              learning.saveWord(
+                                expression,
+                                data.record.scenarioTitle,
+                              );
+                            } else {
+                              learning.removeWord(word.word);
+                            }
+                          },
                         ),
                     ],
-                    onChanged: (word) {
-                      if (word.saved) {
-                        final expression = expressions.firstWhere(
-                          (e) => e.word == word.word,
-                        );
-                        learning.saveWord(
-                          expression,
-                          data.record.scenarioTitle,
-                        );
-                      } else {
-                        learning.removeWord(word.word);
-                      }
-                    },
-                  ),
-              ],
                   ],
                 ),
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 0, AppSpacing.screenH, 16.h),
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.screenH,
+                0,
+                AppSpacing.screenH,
+                16.h,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-              SizedBox(height: 16.h),
-              AppPrimaryButton(
-                label: 'Practice again',
-                onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  Routes.practice,
-                  (route) => false,
-                ),
-              ),
-              SizedBox(height: 4.h),
-              AppTextButton(
-                label: 'Back to home',
-                onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  Routes.home,
-                  (route) => false,
-                ),
-              ),
+                  SizedBox(height: 16.h),
+                  AppPrimaryButton(
+                    label: 'Practice again',
+                    onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      Routes.practice,
+                      (route) => false,
+                    ),
+                  ),
+                  SizedBox(height: 4.h),
+                  AppTextButton(
+                    label: 'Back to home',
+                    onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      Routes.home,
+                      (route) => false,
+                    ),
+                  ),
                 ],
               ),
             ),
-            ],
+          ],
         ),
       ),
     );

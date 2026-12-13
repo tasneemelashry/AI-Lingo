@@ -56,6 +56,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       },
       builder: (context, state) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: AppBar(
             leading: GestureDetector(
               onTap: () => Navigator.of(context).pop(),
@@ -64,83 +65,89 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           body: SafeArea(
             child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 15.h),
-            child: Form(
-              key: formKey,
-              child: Column(
-                spacing: 10.h,
-                crossAxisAlignment: .start,
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        spacing: 10.h,
-                        crossAxisAlignment: .start,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.all(15),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceBrandTint,
-                              borderRadius: BorderRadius.circular(20),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenH,
+                vertical: 15.h,
+              ),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  spacing: 10.h,
+                  crossAxisAlignment: .start,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          spacing: 10.h,
+                          crossAxisAlignment: .start,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.all(15),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceBrandTint,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Icon(
+                                Icons.email_outlined,
+                                color: AppColors.brandPrimaryDark,
+                                size: 32,
+                              ),
                             ),
-                            child: Icon(
-                              Icons.email_outlined,
-                              color: AppColors.brandPrimaryDark,
-                              size: 32,
+                            SizedBox(height: 5.h),
+                            Text(
+                              'RESET PASSWORD',
+                              style: AppTextStyles.labelStrong12.copyWith(
+                                color: AppColors.brandPrimaryDark,
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 5.h),
-                          Text(
-                            'RESET PASSWORD',
-                            style: AppTextStyles.labelStrong12.copyWith(
-                              color: AppColors.brandPrimaryDark,
+                            Text(
+                              'Forgot your password?',
+                              style: AppTextStyles.headingScreenTitle26,
                             ),
-                          ),
-                          Text(
-                            'Forgot your password?',
-                            style: AppTextStyles.headingScreenTitle26,
-                          ),
-                          Text(
-                            'Enter your email and we’ll send you a link to choose a new one.',
-                            style: AppTextStyles.bodyDefault15.copyWith(
-                              color: AppColors.textSecondary,
+                            Text(
+                              'Enter your email and we’ll send you a link to choose a new one.',
+                              style: AppTextStyles.bodyDefault15.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 10.h),
-                          Text('Email', style: AppTextStyles.formFieldLabel14),
-                          CustomTextField(
-                            controller: emailController,
-                            validator: Validators.emailValidation,
-                            keyboardType: TextInputType.emailAddress,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  CustomButton(
-                    onPressed: sendLink,
-                    isLoading: state is AuthLoading,
-                    buttonText: 'Send reset link',
-                    buttonIcon: AppAssets.arrowRightIcon,
-                  ),
-                  GestureDetector(
-                    onTap: () => Navigator.of(
-                      context,
-                    ).pushReplacementNamed(Routes.login),
-                    child: Align(
-                      alignment: .center,
-                      child: Text(
-                        'Back to sign in',
-                        style: AppTextStyles.labelStrong15.copyWith(
-                          color: AppColors.brandPrimaryDark,
+                            SizedBox(height: 10.h),
+                            Text(
+                              'Email',
+                              style: AppTextStyles.formFieldLabel14,
+                            ),
+                            CustomTextField(
+                              controller: emailController,
+                              validator: Validators.emailValidation,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ),
-                ],
+                    CustomButton(
+                      onPressed: sendLink,
+                      isLoading: state is AuthLoading,
+                      buttonText: 'Send reset link',
+                      buttonIcon: AppAssets.arrowRightIcon,
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushReplacementNamed(Routes.login),
+                      child: Align(
+                        alignment: .center,
+                        child: Text(
+                          'Back to sign in',
+                          style: AppTextStyles.labelStrong15.copyWith(
+                            color: AppColors.brandPrimaryDark,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
           ),
         );
       },

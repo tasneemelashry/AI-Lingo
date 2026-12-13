@@ -57,12 +57,19 @@ class _GrammarScreenState extends State<GrammarScreen> {
     final LearningState learning = context.watch<LearningCubit>().state;
     final level = GrammarTopic.levels[levelIndex];
     final topics = GrammarTopic.forLevel(level);
-    final done = topics.where((t) => (learning.grammar[t.id] ?? 0) >= 80).length;
+    final done = topics
+        .where((t) => (learning.grammar[t.id] ?? 0) >= 80)
+        .length;
     return Scaffold(
       backgroundColor: AppColors.surfaceBackground,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 8.h, AppSpacing.screenH, 24.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            8.h,
+            AppSpacing.screenH,
+            24.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 14.h,
@@ -127,9 +134,8 @@ class _GrammarScreenState extends State<GrammarScreen> {
                                 ),
                                 Text(
                                   topic.summary,
-                                  style: AppTextStyles.captionRegular12.copyWith(
-                                    color: AppColors.textSecondary,
-                                  ),
+                                  style: AppTextStyles.captionRegular12
+                                      .copyWith(color: AppColors.textSecondary),
                                 ),
                               ],
                             ),

@@ -34,7 +34,12 @@ class LevelResultScreen extends StatelessWidget {
       backgroundColor: AppColors.surfaceBackground,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 24.h, AppSpacing.screenH, 16.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            24.h,
+            AppSpacing.screenH,
+            16.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

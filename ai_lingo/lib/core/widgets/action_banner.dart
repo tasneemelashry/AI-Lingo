@@ -49,8 +49,11 @@ class ActionBanner extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Center(
-                  child: ImageIcon(AssetImage(iconAsset),
-                      size: 20.sp, color: iconColor),
+                  child: ImageIcon(
+                    AssetImage(iconAsset),
+                    size: 20.sp,
+                    color: iconColor,
+                  ),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -60,20 +63,26 @@ class ActionBanner extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: AppTextStyles.labelBold14.copyWith(color: titleColor),
+                      style: AppTextStyles.labelBold14.copyWith(
+                        color: titleColor,
+                      ),
                     ),
                     SizedBox(height: 2.h),
                     Text(
                       subtitle,
-                      style: AppTextStyles.bodySmall13.copyWith(color: subtitleColor)
+                      style: AppTextStyles.bodySmall13
+                          .copyWith(color: subtitleColor)
                           .copyWith(fontSize: 12.sp),
                     ),
                   ],
                 ),
               ),
               if (showArrow)
-                ImageIcon(const AssetImage(AppAssets.arrowRightIcon),
-                    size: 18.sp, color: titleColor),
+                ImageIcon(
+                  const AssetImage(AppAssets.arrowRightIcon),
+                  size: 18.sp,
+                  color: titleColor,
+                ),
             ],
           ),
         ),

@@ -180,7 +180,9 @@ class GeminiAiService implements AiService {
         'questions': Schema.array(
           items: Schema.object(
             properties: {
-              'kind': Schema.enumString(enumValues: ['gap', 'meaning', 'usage', 'error']),
+              'kind': Schema.enumString(
+                enumValues: ['gap', 'meaning', 'usage', 'error'],
+              ),
               'level': Schema.string(),
               'prompt': Schema.string(),
               'options': Schema.array(items: Schema.string()),
@@ -224,10 +226,7 @@ class GeminiAiService implements AiService {
         'points': Schema.array(items: Schema.string()),
         'examples': Schema.array(
           items: Schema.object(
-            properties: {
-              'sentence': Schema.string(),
-              'note': Schema.string(),
-            },
+            properties: {'sentence': Schema.string(), 'note': Schema.string()},
           ),
         ),
         'mistakes': Schema.array(

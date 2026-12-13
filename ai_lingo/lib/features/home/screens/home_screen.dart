@@ -59,7 +59,10 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 20.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.screenH,
+            vertical: 20.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 16.h,
@@ -125,7 +128,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               if (learning.testDue)
                 InkWell(
-                  onTap: () => Navigator.pushNamed(context, Routes.progressTest),
+                  onTap: () =>
+                      Navigator.pushNamed(context, Routes.progressTest),
                   borderRadius: BorderRadius.circular(20.r),
                   child: Container(
                     padding: EdgeInsets.all(16.r),
@@ -168,8 +172,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: AppTextStyles.headingSectionTitle17,
                   ),
                   InkWell(
-                    onTap: () =>
-                        Navigator.pushReplacementNamed(context, Routes.practice),
+                    onTap: () => Navigator.pushReplacementNamed(
+                      context,
+                      Routes.practice,
+                    ),
                     child: Text(
                       'See all',
                       style: AppTextStyles.labelBold14.copyWith(
@@ -293,44 +299,44 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () => Navigator.pushNamed(context, Routes.reviewWords),
                 borderRadius: BorderRadius.circular(20.r),
                 child: Container(
-                padding: EdgeInsets.all(16.r),
-                decoration: BoxDecoration(
-                  color: AppColors.neutralWhite,
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(color: AppColors.borderDefault),
-                ),
-                child: Row(
-                  spacing: 12.w,
-                  children: [
-                    const IconBox(icon: Icons.menu_book_outlined, size: 48),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            dueCount == 0
-                                ? 'No words to review yet'
-                                : '$dueCount ${dueCount == 1 ? 'word' : 'words'} ready to review',
-                            style: AppTextStyles.labelStrong15,
-                          ),
-                          Text(
-                            dueCount == 0
-                                ? 'Save words in a chat to see them here.'
-                                : 'A 3-minute refresh keeps them fresh.',
-                            style: AppTextStyles.captionRegular12.copyWith(
-                              color: AppColors.textSecondary,
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.neutralWhite,
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(color: AppColors.borderDefault),
+                  ),
+                  child: Row(
+                    spacing: 12.w,
+                    children: [
+                      const IconBox(icon: Icons.menu_book_outlined, size: 48),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              dueCount == 0
+                                  ? 'No words to review yet'
+                                  : '$dueCount ${dueCount == 1 ? 'word' : 'words'} ready to review',
+                              style: AppTextStyles.labelStrong15,
                             ),
-                          ),
-                        ],
+                            Text(
+                              dueCount == 0
+                                  ? 'Save words in a chat to see them here.'
+                                  : 'A 3-minute refresh keeps them fresh.',
+                              style: AppTextStyles.captionRegular12.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right,
-                      color: AppColors.brandPrimary,
-                    ),
-                  ],
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppColors.brandPrimary,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
               ),
             ],
           ),

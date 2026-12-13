@@ -35,8 +35,7 @@ class ConversationActive extends ConversationState {
     this.failedReply,
   });
 
-  int get turn =>
-      messages.length > totalTurns ? totalTurns : messages.length;
+  int get turn => messages.length > totalTurns ? totalTurns : messages.length;
 
   List<String> get newWords => newExpressions.map((e) => e.word).toList();
 

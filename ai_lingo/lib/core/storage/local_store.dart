@@ -7,12 +7,23 @@ class LocalStore {
 
   static const String boxName = 'ai_lingo_learning';
   static const String keyName = 'ai_lingo_hive_key';
+  static const String tempBoxName = 'ai_lingo_session';
 
   final Box<String> box;
 
   static Future<LocalStore> open() async {
     await Hive.initFlutter();
-    final cipher = HiveAesCipher(await loadKey());
+    final key = await loadKey();
+    if (key == null) {
+      await Hive.deleteBoxFromDisk(tempBoxName);
+      return LocalStore._(
+        await Hive.openBox<String>(
+          tempBoxName,
+          encryptionCipher: HiveAesCipher(Hive.generateSecureKey()),
+        ),
+      );
+    }
+    final cipher = HiveAesCipher(key);
     try {
       return LocalStore._(
         await Hive.openBox<String>(boxName, encryptionCipher: cipher),
@@ -25,17 +36,20 @@ class LocalStore {
     }
   }
 
-  static Future<List<int>> loadKey() async {
+  static Future<List<int>?> loadKey() async {
     const secure = FlutterSecureStorage();
-    try {
-      final stored = await secure.read(key: keyName);
-      if (stored != null) return base64Url.decode(stored);
-      final fresh = Hive.generateSecureKey();
-      await secure.write(key: keyName, value: base64UrlEncode(fresh));
-      return fresh;
-    } catch (e) {
-      return Hive.generateSecureKey();
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        final stored = await secure.read(key: keyName);
+        if (stored != null) return base64Url.decode(stored);
+        final fresh = Hive.generateSecureKey();
+        await secure.write(key: keyName, value: base64UrlEncode(fresh));
+        return fresh;
+      } catch (e) {
+        continue;
+      }
     }
+    return null;
   }
 
   Map<String, dynamic>? readMap(String key) {

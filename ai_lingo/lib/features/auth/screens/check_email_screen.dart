@@ -80,97 +80,100 @@ class CheckEmailScreen extends StatelessWidget {
         return Scaffold(
           body: SafeArea(
             child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: AppSpacing.screenH),
-            child: Column(
-              spacing: 5.h,
-              children: [
-                Expanded(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      child: Column(
-                    spacing: 14.h,
-                    mainAxisSize: .min,
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(20.r),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceBrandTint,
-                          borderRadius: BorderRadius.circular(50.r),
-                        ),
-                        child: Icon(
-                          Icons.email_outlined,
-                          color: AppColors.brandPrimaryDark,
-                          size: 52.r,
-                        ),
-                      ),
-                      Text(
-                        'Check your email',
-                        style: AppTextStyles.headingHeroTitle26,
-                      ),
-                      Text(
-                        'We sent a ${isVerification ? 'verification' : 'reset'} link to ${args.email}. \nIt works for 30 minutes.',
-                        style: AppTextStyles.bodyDefault15.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                        textAlign: .center,
-                      ),
-                      Container(
-                        padding: EdgeInsets.all(20.r),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceBrandTint,
-                          borderRadius: BorderRadius.circular(50.r),
-                        ),
-                        child: Row(
-                          spacing: 10.w,
+              padding: EdgeInsets.symmetric(
+                vertical: 20.h,
+                horizontal: AppSpacing.screenH,
+              ),
+              child: Column(
+                spacing: 5.h,
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          spacing: 14.h,
                           mainAxisSize: .min,
                           children: [
-                            Icon(
-                              Icons.info_outline_rounded,
-                              size: 20.r,
-                              color: AppColors.brandPrimaryDark,
+                            Container(
+                              padding: EdgeInsets.all(20.r),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceBrandTint,
+                                borderRadius: BorderRadius.circular(50.r),
+                              ),
+                              child: Icon(
+                                Icons.email_outlined,
+                                color: AppColors.brandPrimaryDark,
+                                size: 52.r,
+                              ),
                             ),
-                            Flexible(
-                              child: Text(
-                                'Can’t find it? Check your spam folder.',
-                                style: AppTextStyles.bodyHint14.copyWith(
-                                  color: AppColors.textSecondary,
-                                ),
+                            Text(
+                              'Check your email',
+                              style: AppTextStyles.headingHeroTitle26,
+                            ),
+                            Text(
+                              'We sent a ${isVerification ? 'verification' : 'reset'} link to ${args.email}. \nIt works for 30 minutes.',
+                              style: AppTextStyles.bodyDefault15.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                              textAlign: .center,
+                            ),
+                            Container(
+                              padding: EdgeInsets.all(20.r),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceBrandTint,
+                                borderRadius: BorderRadius.circular(50.r),
+                              ),
+                              child: Row(
+                                spacing: 10.w,
+                                mainAxisSize: .min,
+                                children: [
+                                  Icon(
+                                    Icons.info_outline_rounded,
+                                    size: 20.r,
+                                    color: AppColors.brandPrimaryDark,
+                                  ),
+                                  Flexible(
+                                    child: Text(
+                                      'Can’t find it? Check your spam folder.',
+                                      style: AppTextStyles.bodyHint14.copyWith(
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
                     ),
                   ),
-                ),
-                if (isVerification)
-                  CustomButton(
-                    onPressed: () => checkVerified(context),
-                    isLoading: isLoading,
-                    buttonText: 'I’ve verified my email',
-                  ),
-                if (args.type.name == 'passwordReset')
-                  CustomButton(
-                    onPressed: () => backToSignIn(context),
-                    buttonText: 'Back to sign in',
-                  ),
-                GestureDetector(
-                  onTap: isLoading ? null : () => resend(context),
-                  child: Padding(
-                    padding: EdgeInsets.all(8.r),
-                    child: Text(
-                      'Resend the link',
-                      style: AppTextStyles.labelStrong15.copyWith(
-                        color: AppColors.brandPrimaryDark,
+                  if (isVerification)
+                    CustomButton(
+                      onPressed: () => checkVerified(context),
+                      isLoading: isLoading,
+                      buttonText: 'I’ve verified my email',
+                    ),
+                  if (args.type.name == 'passwordReset')
+                    CustomButton(
+                      onPressed: () => backToSignIn(context),
+                      buttonText: 'Back to sign in',
+                    ),
+                  GestureDetector(
+                    onTap: isLoading ? null : () => resend(context),
+                    child: Padding(
+                      padding: EdgeInsets.all(8.r),
+                      child: Text(
+                        'Resend the link',
+                        style: AppTextStyles.labelStrong15.copyWith(
+                          color: AppColors.brandPrimaryDark,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
           ),
         );
       },

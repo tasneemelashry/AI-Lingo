@@ -1,4 +1,3 @@
-
 import 'package:ai_lingo/core/theme/app_colors.dart';
 import 'package:ai_lingo/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +25,7 @@ class WordChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.filterChipLabel13.copyWith(
-          color: fg,
-        ),
+        style: AppTextStyles.filterChipLabel13.copyWith(color: fg),
       ),
     );
   }

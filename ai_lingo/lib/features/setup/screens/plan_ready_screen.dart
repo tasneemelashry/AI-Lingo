@@ -40,7 +40,10 @@ class _PlanReadyScreenState extends State<PlanReadyScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.screenH,
+            vertical: 24.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -123,7 +126,8 @@ class _PlanReadyScreenState extends State<PlanReadyScreen> {
                             ),
                             PlanInfoRow(
                               label: 'Chat help',
-                              value: profile.helpMode[0].toUpperCase() +
+                              value:
+                                  profile.helpMode[0].toUpperCase() +
                                   profile.helpMode.substring(1),
                             ),
                           ],

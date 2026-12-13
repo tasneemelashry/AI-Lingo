@@ -19,7 +19,10 @@ class ScenarioIntroScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.screenH,
+            vertical: 24.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

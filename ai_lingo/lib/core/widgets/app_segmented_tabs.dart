@@ -41,9 +41,11 @@ class AppSegmentedTabs extends StatelessWidget {
                   ),
                   child: Text(
                     labels[i],
-                    style: AppTextStyles.labelBold14.copyWith(color: i == selectedIndex
+                    style: AppTextStyles.labelBold14.copyWith(
+                      color: i == selectedIndex
                           ? AppColors.brandPrimary
-                          : AppColors.textSecondary),
+                          : AppColors.textSecondary,
+                    ),
                   ),
                 ),
               ),

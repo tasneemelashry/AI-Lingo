@@ -96,7 +96,10 @@ class _ReviewWordsScreenState extends State<ReviewWordsScreen> {
           ),
         ),
         const Spacer(),
-        AppPrimaryButton(label: 'Close', onPressed: () => Navigator.pop(context)),
+        AppPrimaryButton(
+          label: 'Close',
+          onPressed: () => Navigator.pop(context),
+        ),
       ],
     );
   }
@@ -109,7 +112,12 @@ class _ReviewWordsScreenState extends State<ReviewWordsScreen> {
       backgroundColor: AppColors.surfaceBackground,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 8.h, AppSpacing.screenH, 16.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            8.h,
+            AppSpacing.screenH,
+            16.h,
+          ),
           child: queue.isEmpty
               ? emptyState(
                   context,

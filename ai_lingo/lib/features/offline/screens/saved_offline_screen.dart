@@ -1,4 +1,3 @@
-
 import 'package:ai_lingo/core/constants/app_spacing.dart';
 import 'package:ai_lingo/core/constants/app_assets.dart';
 import 'package:ai_lingo/core/theme/app_colors.dart';
@@ -93,28 +92,35 @@ class _SavedOfflineScreenState extends State<SavedOfflineScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.surfaceBackground,
-      bottomNavigationBar: CustomBottomNavBar(currentIndex: 2, onTap: widget.onNavTap),
+      bottomNavigationBar: CustomBottomNavBar(
+        currentIndex: 2,
+        onTap: widget.onNavTap,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 8.h, AppSpacing.screenH, 16.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            8.h,
+            AppSpacing.screenH,
+            16.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
                   CircleIconButton(
-                   icon: Icons.arrow_back_ios_new_rounded,
-                  onTap: widget.onBack,
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    onTap: widget.onBack,
                   ),
-                 SizedBox(width: 12.w),
-               Text(
-                  'Saved',
-                   style: AppTextStyles.labelBold14.copyWith(
-                     color: AppColors.textPrimary,
-                     fontSize: 18.sp,
+                  SizedBox(width: 12.w),
+                  Text(
+                    'Saved',
+                    style: AppTextStyles.labelBold14.copyWith(
+                      color: AppColors.textPrimary,
+                      fontSize: 18.sp,
+                    ),
                   ),
-               ),
-                  
                 ],
               ),
               SizedBox(height: 14.h),

@@ -142,9 +142,7 @@ class QuizOption extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
           child: Row(
             children: [
-              Expanded(
-                child: Text(label, style: AppTextStyles.optionLabel16),
-              ),
+              Expanded(child: Text(label, style: AppTextStyles.optionLabel16)),
               if (state == QuizOptionState.correct)
                 Icon(
                   Icons.check_circle_rounded,

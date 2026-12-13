@@ -3,6 +3,7 @@ import 'package:ai_lingo/features/ai/data/ai_failure.dart';
 import 'package:ai_lingo/features/ai/data/ai_service.dart';
 import 'package:ai_lingo/features/ai/models/scenario.dart';
 import 'package:ai_lingo/features/learning/cubit/learning_cubit.dart';
+import 'package:ai_lingo/features/learning/cubit/learning_state.dart';
 import 'package:ai_lingo/features/practice/cubit/scenarios_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,11 +19,24 @@ class ScenariosCubit extends Cubit<ScenariosState> {
 
   DateTime? loadedAt;
   int seenSessions = 0;
+  String? uid;
   StreamSubscription? subscription;
 
   ScenariosCubit(this.ai, this.learning) : super(ScenariosInitial()) {
+    uid = learning.state.uid;
     seenSessions = learning.state.sessions.length;
-    subscription = learning.stream.listen((_) => refreshWhenFinished());
+    subscription = learning.stream.listen(onLearningChanged);
+  }
+
+  void onLearningChanged(LearningState learningState) {
+    if (learningState.uid != uid) {
+      uid = learningState.uid;
+      loadedAt = null;
+      seenSessions = learningState.sessions.length;
+      emit(ScenariosInitial());
+      return;
+    }
+    refreshWhenFinished();
   }
 
   static String normalize(String text) =>
@@ -75,6 +89,7 @@ class ScenariosCubit extends Cubit<ScenariosState> {
       for (final s in learning.state.sessions.reversed.take(avoidLimit))
         s.scenarioTitle,
     ];
+    final requestUid = uid;
     emit(ScenariosLoading());
     try {
       final scenarios = await ai.generateScenarios(
@@ -89,13 +104,16 @@ class ScenariosCubit extends Cubit<ScenariosState> {
           avoidTitles: avoid,
         ),
       );
+      if (requestUid != uid) return;
       // Drop situations the learner already did, unless nothing else is left.
       final fresh = scenarios.where((s) => !isDone(s)).toList();
       loadedAt = DateTime.now();
       emit(ScenariosLoaded(fresh.isEmpty ? scenarios : fresh));
     } on AiException catch (e) {
+      if (requestUid != uid) return;
       emit(ScenariosError(e.message));
     } catch (e) {
+      if (requestUid != uid) return;
       emit(ScenariosError('Something went wrong. Please try again.'));
     }
   }

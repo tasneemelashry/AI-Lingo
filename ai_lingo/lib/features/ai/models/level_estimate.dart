@@ -3,7 +3,6 @@ class AssessmentAnswer {
   final String answer;
   final bool isCorrect;
 
-  /// CEFR level the question was written for.
   final String level;
 
   const AssessmentAnswer({

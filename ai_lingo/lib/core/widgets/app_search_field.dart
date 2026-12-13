@@ -17,11 +17,13 @@ class AppSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles.bodySmall13.copyWith(color: AppColors.textPrimary);
+    final style = AppTextStyles.bodySmall13.copyWith(
+      color: AppColors.textPrimary,
+    );
     OutlineInputBorder border() => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14.r),
-          borderSide: const BorderSide(color: AppColors.borderDefault),
-        );
+      borderRadius: BorderRadius.circular(14.r),
+      borderSide: const BorderSide(color: AppColors.borderDefault),
+    );
 
     return TextField(
       controller: controller,
@@ -30,8 +32,11 @@ class AppSearchField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: style.copyWith(color: AppColors.textPlaceholder),
-        prefixIcon: Icon(Icons.search_rounded,
-            size: 20.sp, color: AppColors.textSecondary),
+        prefixIcon: Icon(
+          Icons.search_rounded,
+          size: 20.sp,
+          color: AppColors.textSecondary,
+        ),
         filled: true,
         fillColor: AppColors.neutralWhite,
         isDense: true,

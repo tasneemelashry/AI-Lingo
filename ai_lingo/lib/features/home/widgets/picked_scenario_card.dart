@@ -40,10 +40,7 @@ class PickedScenarioCard extends StatelessWidget {
                 Row(
                   spacing: 12.w,
                   children: [
-                    IconBox(
-                      icon: ScenarioIcons.of(scenario.icon),
-                      size: 52,
-                    ),
+                    IconBox(icon: ScenarioIcons.of(scenario.icon), size: 52),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -115,7 +115,11 @@ class LearningCubit extends Cubit<LearningState> {
     );
   }
 
-  Future<void> savePhrase(String phrase, String meaning, String scenarioTitle) async {
+  Future<void> savePhrase(
+    String phrase,
+    String meaning,
+    String scenarioTitle,
+  ) async {
     if (uid == null || isSaved(phrase)) return;
     final word = SavedWord(
       word: phrase,
@@ -202,7 +206,10 @@ class LearningCubit extends Cubit<LearningState> {
     if (id == null) return;
     final tests = [...state.tests, record];
     emit(state.copyWith(tests: tests));
-    await store.write(keyFor(id, 'tests'), tests.map((t) => t.toJSON()).toList());
+    await store.write(
+      keyFor(id, 'tests'),
+      tests.map((t) => t.toJSON()).toList(),
+    );
   }
 
   Future<void> changeLevel(String level) {

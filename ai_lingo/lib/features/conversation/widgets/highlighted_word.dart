@@ -21,23 +21,25 @@ class HighlightedWord extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(6.r),
       child: Container(
-      padding: EdgeInsets.symmetric(horizontal: 6.w),
-      decoration: BoxDecoration(
-        color: isNew ? AppColors.vocabNewBg : AppColors.vocabKnownBg,
-        borderRadius: BorderRadius.circular(6.r),
-        border: Border.all(
-          color: isNew ? AppColors.vocabNewAccent : AppColors.vocabKnownAccent,
+        padding: EdgeInsets.symmetric(horizontal: 6.w),
+        decoration: BoxDecoration(
+          color: isNew ? AppColors.vocabNewBg : AppColors.vocabKnownBg,
+          borderRadius: BorderRadius.circular(6.r),
+          border: Border.all(
+            color: isNew
+                ? AppColors.vocabNewAccent
+                : AppColors.vocabKnownAccent,
+          ),
         ),
-      ),
-      child: Text(
-        word,
-        style: AppTextStyles.labelBold14.copyWith(
-          fontSize: 15.sp,
-          color: isNew
-              ? AppColors.vocabNewTextStrong
-              : AppColors.vocabKnownTextStrong,
+        child: Text(
+          word,
+          style: AppTextStyles.labelBold14.copyWith(
+            fontSize: 15.sp,
+            color: isNew
+                ? AppColors.vocabNewTextStrong
+                : AppColors.vocabKnownTextStrong,
+          ),
         ),
-      ),
       ),
     );
   }

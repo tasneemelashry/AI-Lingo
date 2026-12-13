@@ -44,12 +44,15 @@ class LessonRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: AppTextStyles.labelBold14.copyWith(color: AppColors.textPrimary),
+                    style: AppTextStyles.labelBold14.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   SizedBox(height: 2.h),
                   Text(
                     subtitle,
-                    style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary)
+                    style: AppTextStyles.bodySmall13
+                        .copyWith(color: AppColors.textSecondary)
                         .copyWith(fontSize: 12.sp),
                   ),
                 ],

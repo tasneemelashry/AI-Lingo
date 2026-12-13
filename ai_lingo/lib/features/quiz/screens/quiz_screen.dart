@@ -81,7 +81,10 @@ class _QuizScreenState extends State<QuizScreen> {
             backgroundColor: AppColors.surfaceBackground,
             body: SafeArea(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.screenH,
+                  vertical: 24.h,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -95,8 +98,8 @@ class _QuizScreenState extends State<QuizScreen> {
                     Text(
                       state.correct == state.answers.length
                           ? widget.grammarTopicId != null
-                          ? 'Perfect. You understand this rule.'
-                          : 'Perfect. These words are getting stronger.'
+                                ? 'Perfect. You understand this rule.'
+                                : 'Perfect. These words are getting stronger.'
                           : widget.grammarTopicId != null
                           ? 'Good effort. Read the lesson again and retry.'
                           : 'Good effort. Missed words will come back soon.',

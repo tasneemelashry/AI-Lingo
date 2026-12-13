@@ -10,9 +10,7 @@ class ProfileRemoteSource {
 
   Future<SetupProfile?> fetch(String uid) async {
     try {
-      final snapshot = await doc(
-        uid,
-      ).get().timeout(const Duration(seconds: 8));
+      final snapshot = await doc(uid).get().timeout(const Duration(seconds: 8));
       final data = snapshot.data()?['profile'];
       if (data is! Map) return null;
       return SetupProfile.fromJSON(Map<String, dynamic>.from(data));

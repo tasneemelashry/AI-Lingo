@@ -379,105 +379,106 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   buttonText: 'Finish chat',
                 )
               else ...[
-              if (state.suggestion.isNotEmpty)
-                Row(
-                  spacing: 10.w,
-                  children: [
-                    Text(
-                      'TRY',
-                      style: AppTextStyles.tagOverline11.copyWith(
-                        color: AppColors.brandPrimary,
+                if (state.suggestion.isNotEmpty)
+                  Row(
+                    spacing: 10.w,
+                    children: [
+                      Text(
+                        'TRY',
+                        style: AppTextStyles.tagOverline11.copyWith(
+                          color: AppColors.brandPrimary,
+                        ),
                       ),
-                    ),
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: InkWell(
-                          onTap: () => replyController.text = state.suggestion,
-                          borderRadius: BorderRadius.circular(18.r),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 14.w,
-                              vertical: 8.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceBrandTint,
-                              borderRadius: BorderRadius.circular(18.r),
-                            ),
-                            child: Text(
-                              state.suggestion,
-                              style: AppTextStyles.labelBold14.copyWith(
-                                color: AppColors.brandPrimary,
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: InkWell(
+                            onTap: () =>
+                                replyController.text = state.suggestion,
+                            borderRadius: BorderRadius.circular(18.r),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 14.w,
+                                vertical: 8.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceBrandTint,
+                                borderRadius: BorderRadius.circular(18.r),
+                              ),
+                              child: Text(
+                                state.suggestion,
+                                style: AppTextStyles.labelBold14.copyWith(
+                                  color: AppColors.brandPrimary,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
+                    ],
+                  ),
+                Row(
+                  spacing: 10.w,
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: replyController,
+                        enabled: !state.isThinking,
+                        style: AppTextStyles.inputValue16,
+                        decoration: InputDecoration(
+                          hintText: 'Type your reply in English',
+                          hintStyle: AppTextStyles.inputValue16.copyWith(
+                            color: AppColors.textPlaceholder,
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 18.w,
+                            vertical: 14.h,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(28.r),
+                            borderSide: const BorderSide(
+                              color: AppColors.borderStrong,
+                              width: 2,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(28.r),
+                            borderSide: const BorderSide(
+                              color: AppColors.brandPrimary,
+                              width: 2,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: state.isThinking ? null : sendReply,
+                      borderRadius: BorderRadius.circular(26.r),
+                      child: Container(
+                        width: 52.w,
+                        height: 52.w,
+                        decoration: BoxDecoration(
+                          color: state.isThinking
+                              ? AppColors.brandPrimary.withValues(alpha: 0.5)
+                              : AppColors.brandPrimary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.send_outlined,
+                          color: AppColors.neutralWhite,
+                        ),
+                      ),
                     ),
                   ],
                 ),
-              Row(
-                spacing: 10.w,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: replyController,
-                      enabled: !state.isThinking,
-                      style: AppTextStyles.inputValue16,
-                      decoration: InputDecoration(
-                        hintText: 'Type your reply in English',
-                        hintStyle: AppTextStyles.inputValue16.copyWith(
-                          color: AppColors.textPlaceholder,
-                        ),
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 18.w,
-                          vertical: 14.h,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(28.r),
-                          borderSide: const BorderSide(
-                            color: AppColors.borderStrong,
-                            width: 2,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(28.r),
-                          borderSide: const BorderSide(
-                            color: AppColors.brandPrimary,
-                            width: 2,
-                          ),
-                        ),
-                      ),
+                if (!state.messages.any((m) => m.isUser))
+                  Text(
+                    'Don’t know a word? Type it in Arabic and we’ll translate it.',
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.captionRegular12.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
-                  InkWell(
-                    onTap: state.isThinking ? null : sendReply,
-                    borderRadius: BorderRadius.circular(26.r),
-                    child: Container(
-                      width: 52.w,
-                      height: 52.w,
-                      decoration: BoxDecoration(
-                        color: state.isThinking
-                            ? AppColors.brandPrimary.withValues(alpha: 0.5)
-                            : AppColors.brandPrimary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.send_outlined,
-                        color: AppColors.neutralWhite,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              if (!state.messages.any((m) => m.isUser))
-                Text(
-                  'Don’t know a word? Type it in Arabic and we’ll translate it.',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.captionRegular12.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
               ],
             ],
           ),

@@ -71,17 +71,15 @@ abstract final class AppRouter {
         return const SetupScreen();
       case Routes.levelCheck:
         return BlocProvider(
-          create: (context) => QuizCubit(
-            context.read<AiService>(),
-            showFeedback: false,
-          )..start(
-              QuestionRequest(
-                mode: QuizMode.placement,
-                level: context.read<SetupCubit>().state.level,
-                count: 15,
-                interests: context.read<SetupCubit>().state.interests,
+          create: (context) =>
+              QuizCubit(context.read<AiService>(), showFeedback: false)..start(
+                QuestionRequest(
+                  mode: QuizMode.placement,
+                  level: context.read<SetupCubit>().state.level,
+                  count: 15,
+                  interests: context.read<SetupCubit>().state.interests,
+                ),
               ),
-            ),
           child: const LevelCheckScreen(),
         );
       case Routes.levelResult:
@@ -95,18 +93,22 @@ abstract final class AppRouter {
       case Routes.quiz:
         final words = settings.arguments as List<SavedWord>;
         return BlocProvider(
-          create: (context) => QuizCubit(
-            context.read<AiService>(),
-            showFeedback: true,
-          )..start(
-              QuestionRequest(
-                mode: QuizMode.review,
-                level: context.read<LearningCubit>().state.profile.level,
-                count: words.length,
-                words: [for (final w in words) QuizWord(w.word, w.definition)],
-                interests: context.read<LearningCubit>().state.profile.interests,
+          create: (context) =>
+              QuizCubit(context.read<AiService>(), showFeedback: true)..start(
+                QuestionRequest(
+                  mode: QuizMode.review,
+                  level: context.read<LearningCubit>().state.profile.level,
+                  count: words.length,
+                  words: [
+                    for (final w in words) QuizWord(w.word, w.definition),
+                  ],
+                  interests: context
+                      .read<LearningCubit>()
+                      .state
+                      .profile
+                      .interests,
+                ),
               ),
-            ),
           child: const QuizScreen(),
         );
       case Routes.progressTest:
@@ -131,7 +133,8 @@ abstract final class AppRouter {
                 QuestionRequest(
                   mode: QuizMode.progress,
                   level: level,
-                  nextLevel: index >= 0 && index < QuestionRequest.levels.length - 1
+                  nextLevel:
+                      index >= 0 && index < QuestionRequest.levels.length - 1
                       ? QuestionRequest.levels[index + 1]
                       : null,
                   count: 16,
@@ -154,22 +157,21 @@ abstract final class AppRouter {
       case Routes.grammarPractice:
         final topic = settings.arguments as GrammarTopic;
         return BlocProvider(
-          create: (context) => QuizCubit(
-            context.read<AiService>(),
-            showFeedback: true,
-          )..start(
-              QuestionRequest(
-                mode: QuizMode.grammar,
-                level: topic.level,
-                count: 5,
-                topic: topic.title,
-                interests: context.read<LearningCubit>().state.profile.interests,
+          create: (context) =>
+              QuizCubit(context.read<AiService>(), showFeedback: true)..start(
+                QuestionRequest(
+                  mode: QuizMode.grammar,
+                  level: topic.level,
+                  count: 5,
+                  topic: topic.title,
+                  interests: context
+                      .read<LearningCubit>()
+                      .state
+                      .profile
+                      .interests,
+                ),
               ),
-            ),
-          child: QuizScreen(
-            title: topic.title,
-            grammarTopicId: topic.id,
-          ),
+          child: QuizScreen(title: topic.title, grammarTopicId: topic.id),
         );
       case Routes.home:
         return const HomeScreen();
@@ -207,13 +209,15 @@ abstract final class AppRouter {
             final learning = context.watch<LearningCubit>().state;
             return VocabularyScreen(
               words: [
-                for (final w in learning.words.reversed)
-                  VocabWord.fromSaved(w),
+                for (final w in learning.words.reversed) VocabWord.fromSaved(w),
               ],
               totalWords: learning.words.length,
               reviewCount: learning.reviewQueue.length,
               offlineWords: learning.words.length,
-              offlineLessons: context.read<LearningCubit>().cachedTopics().length,
+              offlineLessons: context
+                  .read<LearningCubit>()
+                  .cachedTopics()
+                  .length,
               onReview: () => Navigator.pushNamed(context, Routes.reviewWords),
               onOpenOffline: () =>
                   Navigator.pushNamed(context, Routes.savedOffline),
@@ -284,7 +288,6 @@ abstract final class AppRouter {
               onBack: () => Navigator.pop(context),
               onUseInChat: () =>
                   Navigator.pushReplacementNamed(context, Routes.practice),
-              onOpenLesson: () {},
               word: word.word,
               partOfSpeech: word.partOfSpeech,
               meaning: word.meaning,

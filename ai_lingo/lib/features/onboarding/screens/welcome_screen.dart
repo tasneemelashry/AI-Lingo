@@ -38,53 +38,61 @@ class WelcomeScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 12.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.screenH,
+            vertical: 12.h,
+          ),
           child: Column(
-          spacing: 10.h,
-          crossAxisAlignment: .stretch,
-          children: [
-            SvgPicture.asset(AppAssets.welcomeImage),
-            Text(
-              'LEARN THROUGH REAL CONVERSATIONS',
-              style: AppTextStyles.labelStrong12.copyWith(color: AppColors.brandPrimaryDark),
-            ),
-            Text(
-              'Practice real conversations. Build real confidence.',
-              style: AppTextStyles.headingScreenTitle26,
-            ),
-            Text(
-              'Short chats built around your level, your interests and the words you already know.',
-              style: AppTextStyles.bodyDefault15,
-            ),
-            RowFeatures(
-              featureIcon: AppAssets.practiceIcon,
-              featureTitle: 'Scenarios made for you',
-              featureScript: 'Cafés, interviews, travel and study chats',
-            ),
-            RowFeatures(
-              featureIcon: AppAssets.bookIcon,
-              featureTitle: 'Words that stick',
-              featureScript: 'Reuse what you know, learn a few new ones',
-            ),
-            RowFeatures(
-              featureIcon: AppAssets.downloadIcon,
-              featureTitle: 'Learn anywhere',
-              featureScript: 'Saved words and lessons work offline',
-            ),
-            SizedBox(height: 10.h),
-            CustomButton(
-              onPressed: () => Navigator.of(context)
-                  .pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
-              buttonText: 'Get started',
-              buttonIcon: AppAssets.arrowRightIcon,
-            ),
-            Text(
-              'Short, focused sessions. Progress at your pace.',
-              style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
-              textAlign: .center,
-            ),
-          ],
-        ),
+            spacing: 10.h,
+            crossAxisAlignment: .stretch,
+            children: [
+              SvgPicture.asset(AppAssets.welcomeImage),
+              Text(
+                'LEARN THROUGH REAL CONVERSATIONS',
+                style: AppTextStyles.labelStrong12.copyWith(
+                  color: AppColors.brandPrimaryDark,
+                ),
+              ),
+              Text(
+                'Practice real conversations. Build real confidence.',
+                style: AppTextStyles.headingScreenTitle26,
+              ),
+              Text(
+                'Short chats built around your level, your interests and the words you already know.',
+                style: AppTextStyles.bodyDefault15,
+              ),
+              RowFeatures(
+                featureIcon: AppAssets.practiceIcon,
+                featureTitle: 'Scenarios made for you',
+                featureScript: 'Cafés, interviews, travel and study chats',
+              ),
+              RowFeatures(
+                featureIcon: AppAssets.bookIcon,
+                featureTitle: 'Words that stick',
+                featureScript: 'Reuse what you know, learn a few new ones',
+              ),
+              RowFeatures(
+                featureIcon: AppAssets.downloadIcon,
+                featureTitle: 'Learn anywhere',
+                featureScript: 'Saved words and lessons work offline',
+              ),
+              SizedBox(height: 10.h),
+              CustomButton(
+                onPressed: () => Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil(Routes.signUp, (route) => false),
+                buttonText: 'Get started',
+                buttonIcon: AppAssets.arrowRightIcon,
+              ),
+              Text(
+                'Short, focused sessions. Progress at your pace.',
+                style: AppTextStyles.bodySmall13.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+                textAlign: .center,
+              ),
+            ],
+          ),
         ),
       ),
     );

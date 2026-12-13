@@ -26,9 +26,11 @@ class ProgressScreen extends StatelessWidget {
 
   static String ago(DateTime date) {
     final today = DateTime.now();
-    final days = DateTime(today.year, today.month, today.day)
-        .difference(DateTime(date.year, date.month, date.day))
-        .inDays;
+    final days = DateTime(
+      today.year,
+      today.month,
+      today.day,
+    ).difference(DateTime(date.year, date.month, date.day)).inDays;
     if (days <= 0) return 'Today';
     if (days == 1) return 'Yesterday';
     return '$days days ago';
@@ -45,7 +47,11 @@ class ProgressScreen extends StatelessWidget {
     final fraction = atTop ? 1.0 : (steps / stepsPerLevel).clamp(0.0, 1.0);
     final chatsLeft = ((1 - fraction) * stepsPerLevel / 3).ceil();
     final badges = [
-      BadgeInfo(Icons.star_outline, 'First\nchat', learning.sessions.isNotEmpty),
+      BadgeInfo(
+        Icons.star_outline,
+        'First\nchat',
+        learning.sessions.isNotEmpty,
+      ),
       BadgeInfo(Icons.book_outlined, '10 words', learning.words.length >= 10),
       BadgeInfo(Icons.access_time, '3-day\nrhythm', learning.streak >= 3),
       BadgeInfo(
@@ -70,7 +76,12 @@ class ProgressScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 24.h, AppSpacing.screenH, 24.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            24.h,
+            AppSpacing.screenH,
+            24.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -93,7 +104,10 @@ class ProgressScreen extends StatelessWidget {
                 padding: EdgeInsets.all(20.r),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [AppColors.brandPrimary, AppColors.brandPrimaryDark],
+                    colors: [
+                      AppColors.brandPrimary,
+                      AppColors.brandPrimaryDark,
+                    ],
                   ),
                   borderRadius: BorderRadius.circular(26.r),
                 ),
@@ -255,8 +269,10 @@ class ProgressScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     InkWell(
-                      onTap: () =>
-                          Navigator.pushReplacementNamed(context, Routes.vocabulary),
+                      onTap: () => Navigator.pushReplacementNamed(
+                        context,
+                        Routes.vocabulary,
+                      ),
                       child: _cardHeader('Your word bank', 'See words'),
                     ),
                     SizedBox(height: 16.h),
@@ -265,17 +281,23 @@ class ProgressScreen extends StatelessWidget {
                         if (empty)
                           _segment(AppColors.borderDefault, 1)
                         else ...[
-                          if (known > 0) _segment(AppColors.vocabKnownAccent, known),
+                          if (known > 0)
+                            _segment(AppColors.vocabKnownAccent, known),
                           if (inProgress > 0)
                             _segment(AppColors.brandPrimarySoft, inProgress),
-                          if (fresh > 0) _segment(AppColors.vocabNewAccent, fresh),
+                          if (fresh > 0)
+                            _segment(AppColors.vocabNewAccent, fresh),
                         ],
                       ],
                     ),
                     SizedBox(height: 12.h),
                     Row(
                       children: [
-                        _wordCount('Known', '$known', AppColors.vocabKnownAccent),
+                        _wordCount(
+                          'Known',
+                          '$known',
+                          AppColors.vocabKnownAccent,
+                        ),
                         _wordCount(
                           'Learning',
                           '$inProgress',
@@ -360,13 +382,179 @@ class ProgressScreen extends StatelessWidget {
     );
   }
 
-  static Widget _eyebrow(String t) => Padding(padding: EdgeInsets.only(bottom: 4.h), child: Text(t, style: AppTextStyles.labelStrong12.copyWith(color: AppColors.brandPrimary)));
-  static Widget _white(String t, double s, {bool bold=false}) => Text(t, style: TextStyle(color: Colors.white, fontSize: s.sp, fontWeight: bold ? FontWeight.w800 : FontWeight.w600));
-  static Widget _cardHeader(String a, String b) => Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(a, style: AppTextStyles.optionLabel16), if(b.isNotEmpty) Text(b, style: AppTextStyles.labelStrong12.copyWith(color: AppColors.brandPrimary))]);
-  static Widget _badge(IconData i, String t, {bool locked=false}) => Expanded(child: Column(children: [Container(width: 54.w, height: 54.w, decoration: BoxDecoration(color: locked ? AppColors.surfaceBackground : AppColors.badgeGold, shape: BoxShape.circle, border: locked ? Border.all(color: AppColors.borderStrong, width: 2) : null), child: Icon(i, color: locked ? AppColors.textSecondary : AppColors.badgeGoldIcon, size: 25.sp)), SizedBox(height: 8.h), Text(t, textAlign: TextAlign.center, style: AppTextStyles.captionRegular12.copyWith(fontWeight: FontWeight.w700))]));
-  static Widget _metric(String n, String label) => Expanded(child: Container(margin: EdgeInsets.only(right: 6.w), padding: EdgeInsets.symmetric(vertical: 14.h), decoration: BoxDecoration(color: AppColors.surfaceCardTint, borderRadius: BorderRadius.circular(18.r)), child: Column(children: [Text(n, style: AppTextStyles.headingScreenTitle26.copyWith(color: AppColors.brandPrimary, fontSize: 25.sp)), Text(label, style: AppTextStyles.captionRegular12, textAlign: TextAlign.center)])));
-  static Widget _bar(double minutes, String label) => Column(mainAxisAlignment: MainAxisAlignment.end, children: [Container(width: 22.w, height: (minutes > 20 ? 20 : minutes) * 4.h + 6.h, decoration: BoxDecoration(color: minutes <= 0 ? AppColors.borderDefault : AppColors.brandPrimary, borderRadius: BorderRadius.circular(8.r))), SizedBox(height: 6.h), Text(label, style: AppTextStyles.captionRegular12.copyWith(color: AppColors.textSecondary))]);
-  static Widget _segment(Color c, int n) => Expanded(flex: n, child: Container(height: 14.h, margin: EdgeInsets.only(right: 4.w), decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(20.r))));
-  static Widget _wordCount(String label, String n, Color c) => Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Container(width: 8.w, height: 8.w, decoration: BoxDecoration(color: c, shape: BoxShape.circle)), SizedBox(width: 5.w), Text(label, style: AppTextStyles.captionRegular12.copyWith(color: AppColors.textSecondary))]), Text(n, style: AppTextStyles.optionLabel16)]));
-  static Widget _recent(String a, String b, String c) => Padding(padding: EdgeInsets.symmetric(vertical: 10.h), child: Column(children: [Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(a, style: AppTextStyles.labelBold14), Text(b, style: AppTextStyles.captionRegular12.copyWith(color: AppColors.textSecondary))])), Text(c, style: AppTextStyles.labelStrong12.copyWith(color: AppColors.brandPrimary))]), Divider(height: 12.h, color: AppColors.borderDefault)]));
+  static Widget _eyebrow(String t) => Padding(
+    padding: EdgeInsets.only(bottom: 4.h),
+    child: Text(
+      t,
+      style: AppTextStyles.labelStrong12.copyWith(
+        color: AppColors.brandPrimary,
+      ),
+    ),
+  );
+  static Widget _white(String t, double s, {bool bold = false}) => Text(
+    t,
+    style: TextStyle(
+      color: Colors.white,
+      fontSize: s.sp,
+      fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
+    ),
+  );
+  static Widget _cardHeader(String a, String b) => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Text(a, style: AppTextStyles.optionLabel16),
+      if (b.isNotEmpty)
+        Text(
+          b,
+          style: AppTextStyles.labelStrong12.copyWith(
+            color: AppColors.brandPrimary,
+          ),
+        ),
+    ],
+  );
+  static Widget _badge(IconData i, String t, {bool locked = false}) => Expanded(
+    child: Column(
+      children: [
+        Container(
+          width: 54.w,
+          height: 54.w,
+          decoration: BoxDecoration(
+            color: locked ? AppColors.surfaceBackground : AppColors.badgeGold,
+            shape: BoxShape.circle,
+            border: locked
+                ? Border.all(color: AppColors.borderStrong, width: 2)
+                : null,
+          ),
+          child: Icon(
+            i,
+            color: locked ? AppColors.textSecondary : AppColors.badgeGoldIcon,
+            size: 25.sp,
+          ),
+        ),
+        SizedBox(height: 8.h),
+        Text(
+          t,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.captionRegular12.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  );
+  static Widget _metric(String n, String label) => Expanded(
+    child: Container(
+      margin: EdgeInsets.only(right: 6.w),
+      padding: EdgeInsets.symmetric(vertical: 14.h),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceCardTint,
+        borderRadius: BorderRadius.circular(18.r),
+      ),
+      child: Column(
+        children: [
+          Text(
+            n,
+            style: AppTextStyles.headingScreenTitle26.copyWith(
+              color: AppColors.brandPrimary,
+              fontSize: 25.sp,
+            ),
+          ),
+          Text(
+            label,
+            style: AppTextStyles.captionRegular12,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    ),
+  );
+  static Widget _bar(double minutes, String label) => Column(
+    mainAxisAlignment: MainAxisAlignment.end,
+    children: [
+      Container(
+        width: 22.w,
+        height: (minutes > 20 ? 20 : minutes) * 4.h + 6.h,
+        decoration: BoxDecoration(
+          color: minutes <= 0
+              ? AppColors.borderDefault
+              : AppColors.brandPrimary,
+          borderRadius: BorderRadius.circular(8.r),
+        ),
+      ),
+      SizedBox(height: 6.h),
+      Text(
+        label,
+        style: AppTextStyles.captionRegular12.copyWith(
+          color: AppColors.textSecondary,
+        ),
+      ),
+    ],
+  );
+  static Widget _segment(Color c, int n) => Expanded(
+    flex: n,
+    child: Container(
+      height: 14.h,
+      margin: EdgeInsets.only(right: 4.w),
+      decoration: BoxDecoration(
+        color: c,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+    ),
+  );
+  static Widget _wordCount(String label, String n, Color c) => Expanded(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 8.w,
+              height: 8.w,
+              decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+            ),
+            SizedBox(width: 5.w),
+            Text(
+              label,
+              style: AppTextStyles.captionRegular12.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+        Text(n, style: AppTextStyles.optionLabel16),
+      ],
+    ),
+  );
+  static Widget _recent(String a, String b, String c) => Padding(
+    padding: EdgeInsets.symmetric(vertical: 10.h),
+    child: Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(a, style: AppTextStyles.labelBold14),
+                  Text(
+                    b,
+                    style: AppTextStyles.captionRegular12.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              c,
+              style: AppTextStyles.labelStrong12.copyWith(
+                color: AppColors.brandPrimary,
+              ),
+            ),
+          ],
+        ),
+        Divider(height: 12.h, color: AppColors.borderDefault),
+      ],
+    ),
+  );
 }

@@ -86,7 +86,9 @@ class LevelBadge extends StatelessWidget {
       ),
       child: Text(
         code,
-        style: AppTextStyles.levelCode16.copyWith(color: AppColors.brandPrimary),
+        style: AppTextStyles.levelCode16.copyWith(
+          color: AppColors.brandPrimary,
+        ),
       ),
     );
   }

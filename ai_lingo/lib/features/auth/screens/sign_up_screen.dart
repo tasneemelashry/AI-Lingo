@@ -65,93 +65,100 @@ class _SignUpScreenState extends State<SignUpScreen> {
       },
       builder: (context, state) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           body: SafeArea(
             child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
-            child: Form(
-              key: formKey,
-              child: Column(
-                spacing: 10.h,
-                crossAxisAlignment: .stretch,
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        spacing: 10.h,
-                        crossAxisAlignment: .stretch,
-                        children: [
-                          Text(
-                            'LET’S GET STARTED',
-                            style: AppTextStyles.labelStrong12.copyWith(
-                              color: AppColors.brandPrimaryDark,
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenH,
+                vertical: 24.h,
+              ),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  spacing: 10.h,
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          spacing: 10.h,
+                          crossAxisAlignment: .stretch,
+                          children: [
+                            Text(
+                              'LET’S GET STARTED',
+                              style: AppTextStyles.labelStrong12.copyWith(
+                                color: AppColors.brandPrimaryDark,
+                              ),
                             ),
-                          ),
-                          Text(
-                            'Create your account',
-                            style: AppTextStyles.headingScreenTitle26,
-                          ),
-                          Text(
-                            'It takes under a minute.',
-                            style: AppTextStyles.bodyDefault15.copyWith(
-                              color: AppColors.textSecondary,
+                            Text(
+                              'Create your account',
+                              style: AppTextStyles.headingScreenTitle26,
                             ),
-                          ),
-                          SizedBox(height: 10.h),
-                          Text('Name', style: AppTextStyles.formFieldLabel14),
-                          CustomTextField(
-                            controller: nameController,
-                            validator: Validators.name,
-                          ),
-                          SizedBox(height: 5.h),
-                          Text('Email', style: AppTextStyles.formFieldLabel14),
-                          CustomTextField(
-                            controller: emailController,
-                            validator: Validators.emailValidation,
-                            keyboardType: TextInputType.emailAddress,
-                          ),
-                          SizedBox(height: 5.h),
-                          Text(
-                            'Password',
-                            style: AppTextStyles.formFieldLabel14,
-                          ),
-                          CustomTextField(
-                            controller: passwordController,
-                            validator: Validators.newPassword,
-                            isPassword: true,
-                          ),
-                          Text(
-                            'Use a mix of letters and numbers.',
-                            style: AppTextStyles.bodySmall13.copyWith(
-                              color: AppColors.textSecondary,
+                            Text(
+                              'It takes under a minute.',
+                              style: AppTextStyles.bodyDefault15.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
                             ),
-                          ),
-                        ],
+                            SizedBox(height: 10.h),
+                            Text('Name', style: AppTextStyles.formFieldLabel14),
+                            CustomTextField(
+                              controller: nameController,
+                              validator: Validators.name,
+                            ),
+                            SizedBox(height: 5.h),
+                            Text(
+                              'Email',
+                              style: AppTextStyles.formFieldLabel14,
+                            ),
+                            CustomTextField(
+                              controller: emailController,
+                              validator: Validators.emailValidation,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                            SizedBox(height: 5.h),
+                            Text(
+                              'Password',
+                              style: AppTextStyles.formFieldLabel14,
+                            ),
+                            CustomTextField(
+                              controller: passwordController,
+                              validator: Validators.newPassword,
+                              isPassword: true,
+                            ),
+                            Text(
+                              'Use a mix of letters and numbers.',
+                              style: AppTextStyles.bodySmall13.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  CustomButton(
-                    onPressed: signUp,
-                    isLoading: state is AuthLoading,
-                    buttonText: 'Create account',
-                    buttonIcon: AppAssets.arrowRightIcon,
-                  ),
-                  InkWell(
-                    onTap: () => Navigator.of(
-                      context,
-                    ).pushReplacementNamed(Routes.login),
-                    child: Text(
-                      'Already have an account? Sign in',
-                      style: AppTextStyles.labelStrong15.copyWith(
-                        color: AppColors.brandPrimaryDark,
-                      ),
-                      textAlign: .center,
+                    CustomButton(
+                      onPressed: signUp,
+                      isLoading: state is AuthLoading,
+                      buttonText: 'Create account',
+                      buttonIcon: AppAssets.arrowRightIcon,
                     ),
-                  ),
-                  SizedBox(height: 5.h),
-                ],
+                    InkWell(
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushReplacementNamed(Routes.login),
+                      child: Text(
+                        'Already have an account? Sign in',
+                        style: AppTextStyles.labelStrong15.copyWith(
+                          color: AppColors.brandPrimaryDark,
+                        ),
+                        textAlign: .center,
+                      ),
+                    ),
+                    SizedBox(height: 5.h),
+                  ],
+                ),
               ),
             ),
-          ),
           ),
         );
       },

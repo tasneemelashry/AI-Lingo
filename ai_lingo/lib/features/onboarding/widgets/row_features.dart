@@ -35,16 +35,18 @@ class RowFeatures extends StatelessWidget {
         ),
         Expanded(
           child: Column(
-          spacing: 5.h,
-          crossAxisAlignment: .start,
-          children: [
-            Text(featureTitle, style: AppTextStyles.labelStrong15),
-            Text(
-              featureScript,
-              style: AppTextStyles.bodySmall13.copyWith(color: AppColors.textSecondary),
-            ),
-          ],
-        ),
+            spacing: 5.h,
+            crossAxisAlignment: .start,
+            children: [
+              Text(featureTitle, style: AppTextStyles.labelStrong15),
+              Text(
+                featureScript,
+                style: AppTextStyles.bodySmall13.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

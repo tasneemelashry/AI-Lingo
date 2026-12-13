@@ -68,102 +68,109 @@ class _LoginScreenState extends State<LoginScreen> {
       },
       builder: (context, state) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           body: SafeArea(
             child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenH, vertical: 24.h),
-            child: Form(
-              key: formKey,
-              child: Column(
-                spacing: 10.h,
-                crossAxisAlignment: .stretch,
-                mainAxisAlignment: .center,
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        spacing: 10.h,
-                        crossAxisAlignment: .stretch,
-                        mainAxisAlignment: .center,
-                        children: [
-                          Image.asset(
-                            AppAssets.appLogo,
-                            width: 64.w,
-                            height: 64.h,
-                            alignment: .topStart,
-                          ),
-                          SizedBox(height: 5.h),
-                          Text(
-                            'WELCOME BACK',
-                            style: AppTextStyles.labelStrong12.copyWith(
-                              color: AppColors.brandPrimaryDark,
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenH,
+                vertical: 24.h,
+              ),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  spacing: 10.h,
+                  crossAxisAlignment: .stretch,
+                  mainAxisAlignment: .center,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          spacing: 10.h,
+                          crossAxisAlignment: .stretch,
+                          mainAxisAlignment: .center,
+                          children: [
+                            Image.asset(
+                              AppAssets.appLogo,
+                              width: 64.w,
+                              height: 64.h,
+                              alignment: .topStart,
                             ),
-                          ),
-                          Text(
-                            'Pick up where you left off',
-                            style: AppTextStyles.headingScreenTitle26,
-                          ),
-                          Text(
-                            'Sign in to see your words and lessons.',
-                            style: AppTextStyles.bodyDefault15.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          SizedBox(height: 10.h),
-                          Text('Email', style: AppTextStyles.formFieldLabel14),
-                          CustomTextField(
-                            controller: emailController,
-                            validator: Validators.emailValidation,
-                            keyboardType: TextInputType.emailAddress,
-                          ),
-                          SizedBox(height: 5.h),
-                          Text(
-                            'Password',
-                            style: AppTextStyles.formFieldLabel14,
-                          ),
-                          CustomTextField(
-                            controller: passwordController,
-                            validator: Validators.existingPassword,
-                            isPassword: true,
-                          ),
-                          GestureDetector(
-                            onTap: () => Navigator.of(
-                              context,
-                            ).pushNamed(Routes.forgotPassword),
-                            child: Text(
-                              'Forgot password?',
-                              style: AppTextStyles.formFieldLabel14.copyWith(
+                            SizedBox(height: 5.h),
+                            Text(
+                              'WELCOME BACK',
+                              style: AppTextStyles.labelStrong12.copyWith(
                                 color: AppColors.brandPrimaryDark,
                               ),
-                              textAlign: .end,
                             ),
-                          ),
-                        ],
+                            Text(
+                              'Pick up where you left off',
+                              style: AppTextStyles.headingScreenTitle26,
+                            ),
+                            Text(
+                              'Sign in to see your words and lessons.',
+                              style: AppTextStyles.bodyDefault15.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            SizedBox(height: 10.h),
+                            Text(
+                              'Email',
+                              style: AppTextStyles.formFieldLabel14,
+                            ),
+                            CustomTextField(
+                              controller: emailController,
+                              validator: Validators.emailValidation,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                            SizedBox(height: 5.h),
+                            Text(
+                              'Password',
+                              style: AppTextStyles.formFieldLabel14,
+                            ),
+                            CustomTextField(
+                              controller: passwordController,
+                              validator: Validators.existingPassword,
+                              isPassword: true,
+                            ),
+                            GestureDetector(
+                              onTap: () => Navigator.of(
+                                context,
+                              ).pushNamed(Routes.forgotPassword),
+                              child: Text(
+                                'Forgot password?',
+                                style: AppTextStyles.formFieldLabel14.copyWith(
+                                  color: AppColors.brandPrimaryDark,
+                                ),
+                                textAlign: .end,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  CustomButton(
-                    onPressed: signIn,
-                    isLoading: state is AuthLoading,
-                    buttonText: 'Sign in',
-                    buttonIcon: AppAssets.arrowRightIcon,
-                  ),
-                  GestureDetector(
-                    onTap: () => Navigator.of(
-                      context,
-                    ).pushReplacementNamed(Routes.signUp),
-                    child: Text(
-                      'New here? Create an account',
-                      style: AppTextStyles.labelStrong15.copyWith(
-                        color: AppColors.brandPrimaryDark,
-                      ),
-                      textAlign: .center,
+                    CustomButton(
+                      onPressed: signIn,
+                      isLoading: state is AuthLoading,
+                      buttonText: 'Sign in',
+                      buttonIcon: AppAssets.arrowRightIcon,
                     ),
-                  ),
-                  SizedBox(height: 5.h),
-                ],
+                    GestureDetector(
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushReplacementNamed(Routes.signUp),
+                      child: Text(
+                        'New here? Create an account',
+                        style: AppTextStyles.labelStrong15.copyWith(
+                          color: AppColors.brandPrimaryDark,
+                        ),
+                        textAlign: .center,
+                      ),
+                    ),
+                    SizedBox(height: 5.h),
+                  ],
+                ),
               ),
             ),
-          ),
           ),
         );
       },

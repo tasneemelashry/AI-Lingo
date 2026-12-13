@@ -70,7 +70,10 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 10.h,
-        children: [CardHeader(title: title), ...children],
+        children: [
+          CardHeader(title: title),
+          ...children,
+        ],
       ),
     );
   }
@@ -230,7 +233,12 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
       backgroundColor: AppColors.surfaceBackground,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(AppSpacing.screenH, 8.h, AppSpacing.screenH, 16.h),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screenH,
+            8.h,
+            AppSpacing.screenH,
+            16.h,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

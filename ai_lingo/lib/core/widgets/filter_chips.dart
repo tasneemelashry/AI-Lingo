@@ -61,7 +61,10 @@ class _Chip extends StatelessWidget {
         customBorder: const StadiumBorder(),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-          child: Text(label, style: AppTextStyles.labelBold14.copyWith(color: fg)),
+          child: Text(
+            label,
+            style: AppTextStyles.labelBold14.copyWith(color: fg),
+          ),
         ),
       ),
     );

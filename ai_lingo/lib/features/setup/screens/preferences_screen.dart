@@ -79,7 +79,10 @@ class PreferencesScreen extends StatelessWidget {
               onChanged: (i) => cubit.setMinutes(minutes[i]),
             ),
             SizedBox(height: 4.h),
-            Text('How much help in a chat?', style: AppTextStyles.labelStrong13),
+            Text(
+              'How much help in a chat?',
+              style: AppTextStyles.labelStrong13,
+            ),
             for (final option in helpOptions)
               OptionCard(
                 leading: IconBox(icon: option.icon, size: 44),
